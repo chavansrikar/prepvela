@@ -1,474 +1,3539 @@
 {
   "profile": null,
-  "attempts": [
+  "attempts": [],
+  "sessions": {},
+  "results": [],
+  "activity": [],
+  "generations": [
     {
-      "id": "5a56a261-fd2a-4fa0-b3a2-fe23583c8728",
-      "questionId": "q_sample_phy_001",
-      "selected": [
-        "c"
-      ],
-      "correct": true,
-      "timeSpentMs": 2000,
-      "source": "full_mock",
-      "at": "2026-12-10T17:54:50.599Z",
-      "subjectId": "phy",
-      "subjectName": "Physics",
-      "chapterName": "Laws of Motion",
-      "topicName": "Friction",
-      "difficulty": "medium"
-    },
-    {
-      "id": "f3a78d30-aa0a-457a-91e3-04cc16a869ea",
-      "questionId": "q_sample_phy_002",
-      "selected": [
-        "a"
-      ],
-      "correct": true,
-      "timeSpentMs": 2000,
-      "source": "full_mock",
-      "at": "2026-12-10T17:54:50.599Z",
-      "subjectId": "phy",
-      "subjectName": "Physics",
-      "chapterName": "Kinematics",
-      "topicName": "Projectile motion",
-      "difficulty": "easy"
-    },
-    {
-      "id": "8f939f70-4249-4701-8ef0-09be595c4515",
-      "questionId": "q_sample_chem_001",
-      "selected": [
-        "b"
-      ],
-      "correct": true,
-      "timeSpentMs": 2000,
-      "source": "full_mock",
-      "at": "2026-12-10T17:54:50.599Z",
-      "subjectId": "chem",
-      "subjectName": "Chemistry",
-      "chapterName": "Chemical Bonding and Molecular Structure",
-      "topicName": "Hybridisation",
-      "difficulty": "medium"
-    },
-    {
-      "id": "1b67c0e0-268c-4e1e-a4af-62fe26094ac3",
-      "questionId": "q_sample_bot_001",
-      "selected": [
-        "c"
-      ],
-      "correct": true,
-      "timeSpentMs": 2000,
-      "source": "full_mock",
-      "at": "2026-12-10T17:54:50.599Z",
-      "subjectId": "bot",
-      "subjectName": "Botany",
-      "chapterName": "Cell Structure and Function",
-      "topicName": "Cell organelles",
-      "difficulty": "easy"
-    },
-    {
-      "id": "774ace14-21df-4d2c-a010-166a3dde7287",
-      "questionId": "q_sample_zoo_001",
-      "selected": [
-        "b"
-      ],
-      "correct": true,
-      "timeSpentMs": 2000,
-      "source": "full_mock",
-      "at": "2026-12-10T17:54:50.599Z",
-      "subjectId": "zoo",
-      "subjectName": "Zoology",
-      "chapterName": "Human Physiology",
-      "topicName": "Digestion and absorption",
-      "difficulty": "medium"
-    },
-    {
-      "id": "233ff5fd-9a47-42e4-b20d-072357b5da89",
-      "questionId": "q_sample_phy_003",
-      "selected": [
-        "10"
-      ],
-      "correct": true,
-      "timeSpentMs": 2000,
-      "source": "full_mock",
-      "at": "2026-12-10T17:54:50.599Z",
-      "subjectId": "phy",
-      "subjectName": "Physics",
-      "chapterName": "Current Electricity",
-      "topicName": "Ohm's law",
-      "difficulty": "easy"
-    }
-  ],
-  "sessions": {
-    "2aee8faf-8b6c-4288-b5c8-29d7da13e3fc": {
-      "id": "2aee8faf-8b6c-4288-b5c8-29d7da13e3fc",
-      "questionIds": [
-        "q_sample_phy_001",
-        "q_sample_phy_002",
-        "q_sample_chem_001",
-        "q_sample_bot_001",
-        "q_sample_zoo_001",
-        "q_sample_phy_003"
-      ],
-      "answers": {
-        "q_sample_phy_001": {
-          "selectedOptionIds": [
-            "c"
-          ],
-          "timeSpentMs": 2000,
-          "visited": true,
-          "markedForReview": false,
-          "questionId": "q_sample_phy_001"
-        },
-        "q_sample_phy_002": {
-          "selectedOptionIds": [
-            "a"
-          ],
-          "timeSpentMs": 2000,
-          "visited": true,
-          "markedForReview": false,
-          "questionId": "q_sample_phy_002"
-        },
-        "q_sample_chem_001": {
-          "selectedOptionIds": [
-            "b"
-          ],
-          "timeSpentMs": 2000,
-          "visited": true,
-          "markedForReview": false,
-          "questionId": "q_sample_chem_001"
-        },
-        "q_sample_bot_001": {
-          "selectedOptionIds": [
-            "c"
-          ],
-          "timeSpentMs": 2000,
-          "visited": true,
-          "markedForReview": false,
-          "questionId": "q_sample_bot_001"
-        },
-        "q_sample_zoo_001": {
-          "selectedOptionIds": [
-            "b"
-          ],
-          "timeSpentMs": 2000,
-          "visited": true,
-          "markedForReview": false,
-          "questionId": "q_sample_zoo_001"
-        },
-        "q_sample_phy_003": {
-          "selectedOptionIds": [
-            "10"
-          ],
-          "timeSpentMs": 2000,
-          "visited": true,
-          "markedForReview": false,
-          "questionId": "q_sample_phy_003"
-        }
+      "id": "077565c8-7d2e-4cea-933f-c100e8fc2428",
+      "examId": "exam_neet_ug",
+      "request": {
+        "examId": "exam_neet_ug",
+        "count": 10,
+        "difficulty": "medium",
+        "formats": [
+          "mcq"
+        ],
+        "includePYQ": false,
+        "includeAI": true,
+        "includeWeakOnly": false
       },
-      "startedAt": "2026-12-10T17:54:49.176Z",
-      "endsAt": "2026-12-10T20:54:49.176Z",
-      "status": "submitted",
-      "examVersionId": "neet_ug_2026_notified"
-    }
-  },
-  "results": [
-    {
-      "id": "2092d26a-0c1e-48d4-a0d0-c16b2545b06c",
-      "sessionId": "2aee8faf-8b6c-4288-b5c8-29d7da13e3fc",
-      "at": "2026-12-10T17:54:50.599Z",
-      "score": {
-        "totalScore": 24,
-        "maxScore": 24,
-        "accuracy": 100,
-        "correct": 6,
-        "incorrect": 0,
-        "unanswered": 0,
-        "dropped": 0,
-        "positiveMarks": 24,
-        "negativeMarks": 0,
-        "timeSeconds": 12,
-        "perQuestion": [
+      "result": {
+        "questions": [
           {
-            "questionId": "q_sample_phy_001",
-            "outcome": "correct",
-            "awarded": 4,
-            "positive": 4,
-            "negative": 0,
+            "id": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u3",
+            "chapterName": "Laws of Motion",
+            "topicId": "phy_u3_friction",
+            "topicName": "Friction",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 1: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "1 m/s²"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "2 m/s²"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "3 m/s²"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "5 m/s²"
+              }
+            ],
             "correctOptionIds": [
               "c"
             ],
-            "selectedOptionIds": [
-              "c"
-            ],
-            "timeSpentMs": 2000
+            "explanation": "Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "questionId": "q_sample_phy_002",
-            "outcome": "correct",
-            "awarded": 4,
-            "positive": 4,
-            "negative": 0,
+            "id": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u2",
+            "chapterName": "Kinematics",
+            "topicId": "phy_u2_projectile",
+            "topicName": "Projectile motion",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 2: A projectile is launched with velocity u at an angle θ to the horizontal. Which expression gives its maximum height?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "u² sin²θ / 2g"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "u² sin2θ / g"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "u² / 2g"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "u² cos²θ / 2g"
+              }
+            ],
             "correctOptionIds": [
               "a"
             ],
-            "selectedOptionIds": [
-              "a"
-            ],
-            "timeSpentMs": 2000
+            "explanation": "Only the vertical component u sinθ contributes to height. Using v² = u² − 2gh with final vertical velocity zero gives H = (u sinθ)²/(2g).",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "questionId": "q_sample_chem_001",
-            "outcome": "correct",
-            "awarded": 4,
-            "positive": 4,
-            "negative": 0,
+            "id": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "chem",
+            "subjectName": "Chemistry",
+            "chapterId": "chem_u3",
+            "chapterName": "Chemical Bonding and Molecular Structure",
+            "topicId": "chem_u3_hybrid",
+            "topicName": "Hybridisation",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 3: What is the hybridisation of the carbon atom in methane and what is the approximate H–C–H bond angle?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "sp², 120°"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "sp³, 109.5°"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "sp, 180°"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "sp³d, 90°"
+              }
+            ],
             "correctOptionIds": [
               "b"
             ],
-            "selectedOptionIds": [
-              "b"
-            ],
-            "timeSpentMs": 2000
+            "explanation": "Carbon has four sigma bonds and no lone pairs in methane, giving sp³ hybridisation and a tetrahedral geometry with bond angles of about 109.5°.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "questionId": "q_sample_bot_001",
-            "outcome": "correct",
-            "awarded": 4,
-            "positive": 4,
-            "negative": 0,
+            "id": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "bot",
+            "subjectName": "Botany",
+            "chapterId": "bio_u3",
+            "chapterName": "Cell Structure and Function",
+            "topicId": "bio_u3_organelles",
+            "topicName": "Cell organelles",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 4: Which organelle is primarily responsible for ATP synthesis in eukaryotic cells?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "Ribosome"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "Golgi apparatus"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "Mitochondrion"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "Lysosome"
+              }
+            ],
             "correctOptionIds": [
               "c"
             ],
-            "selectedOptionIds": [
-              "c"
-            ],
-            "timeSpentMs": 2000
+            "explanation": "Mitochondria carry out oxidative phosphorylation on the inner mitochondrial membrane, producing most of the cell's ATP. Ribosomes synthesise proteins and the Golgi modifies and packages them.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "questionId": "q_sample_zoo_001",
-            "outcome": "correct",
-            "awarded": 4,
-            "positive": 4,
-            "negative": 0,
+            "id": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "zoo",
+            "subjectName": "Zoology",
+            "chapterId": "bio_u5",
+            "chapterName": "Human Physiology",
+            "topicId": "bio_u5_digestion",
+            "topicName": "Digestion and absorption",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 5: Which enzyme begins the digestion of proteins in the stomach?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "Trypsin"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "Pepsin"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "Amylase"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "Lipase"
+              }
+            ],
             "correctOptionIds": [
               "b"
             ],
-            "selectedOptionIds": [
-              "b"
-            ],
-            "timeSpentMs": 2000
+            "explanation": "Pepsinogen, secreted by gastric glands, is converted to pepsin by hydrochloric acid. Pepsin begins protein digestion in the acidic stomach; trypsin acts later in the small intestine.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "questionId": "q_sample_phy_003",
-            "outcome": "correct",
-            "awarded": 4,
-            "positive": 4,
-            "negative": 0,
+            "id": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u12",
+            "chapterName": "Current Electricity",
+            "topicId": "phy_u12_ohm",
+            "topicName": "Ohm's law",
+            "type": "numerical",
+            "difficulty": "medium",
+            "stem": "Practice variant 6: A resistor of 5 Ω carries a current of 2 A. Calculate the potential difference across it (in volts).",
+            "options": [],
             "correctOptionIds": [],
-            "selectedOptionIds": [
-              "10"
+            "answerText": "10",
+            "explanation": "Applying Ohm's law, V = IR = 2 A × 5 Ω = 10 V. Check that the current is steady before applying the relationship.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u3",
+            "chapterName": "Laws of Motion",
+            "topicId": "phy_u3_friction",
+            "topicName": "Friction",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 7: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "1 m/s²"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "2 m/s²"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "3 m/s²"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "5 m/s²"
+              }
             ],
-            "timeSpentMs": 2000
-          }
-        ],
-        "bySubject": [
-          {
-            "key": "phy",
-            "label": "Physics",
-            "attempted": 3,
-            "correct": 3,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 12,
-            "maxScore": 12
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "key": "bot",
-            "label": "Botany",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
+            "id": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u2",
+            "chapterName": "Kinematics",
+            "topicId": "phy_u2_projectile",
+            "topicName": "Projectile motion",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 8: A projectile is launched with velocity u at an angle θ to the horizontal. Which expression gives its maximum height?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "u² sin²θ / 2g"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "u² sin2θ / g"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "u² / 2g"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "u² cos²θ / 2g"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Only the vertical component u sinθ contributes to height. Using v² = u² − 2gh with final vertical velocity zero gives H = (u sinθ)²/(2g).",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "key": "chem",
-            "label": "Chemistry",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
+            "id": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "chem",
+            "subjectName": "Chemistry",
+            "chapterId": "chem_u3",
+            "chapterName": "Chemical Bonding and Molecular Structure",
+            "topicId": "chem_u3_hybrid",
+            "topicName": "Hybridisation",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 9: What is the hybridisation of the carbon atom in methane and what is the approximate H–C–H bond angle?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "sp², 120°"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "sp³, 109.5°"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "sp, 180°"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "sp³d, 90°"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Carbon has four sigma bonds and no lone pairs in methane, giving sp³ hybridisation and a tetrahedral geometry with bond angles of about 109.5°.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           },
           {
-            "key": "zoo",
-            "label": "Zoology",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          }
-        ],
-        "byChapter": [
-          {
-            "key": "bio_u3",
-            "label": "Cell Structure and Function",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "chem_u3",
-            "label": "Chemical Bonding and Molecular Structure",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "phy_u12",
-            "label": "Current Electricity",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "bio_u5",
-            "label": "Human Physiology",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "phy_u2",
-            "label": "Kinematics",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "phy_u3",
-            "label": "Laws of Motion",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          }
-        ],
-        "byTopic": [
-          {
-            "key": "bio_u3_organelles",
-            "label": "Cell organelles",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "bio_u5_digestion",
-            "label": "Digestion and absorption",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "phy_u3_friction",
-            "label": "Friction",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "chem_u3_hybrid",
-            "label": "Hybridisation",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "phy_u12_ohm",
-            "label": "Ohm's law",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          },
-          {
-            "key": "phy_u2_projectile",
-            "label": "Projectile motion",
-            "attempted": 1,
-            "correct": 1,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 4,
-            "maxScore": 4
-          }
-        ],
-        "byDifficulty": [
-          {
-            "key": "easy",
-            "label": "easy",
-            "attempted": 3,
-            "correct": 3,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 12,
-            "maxScore": 12
-          },
-          {
-            "key": "medium",
-            "label": "medium",
-            "attempted": 3,
-            "correct": 3,
-            "incorrect": 0,
-            "accuracy": 100,
-            "score": 12,
-            "maxScore": 12
+            "id": "gen_fa502991-7630-499e-a450-cc7732412e79",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "bot",
+            "subjectName": "Botany",
+            "chapterId": "bio_u3",
+            "chapterName": "Cell Structure and Function",
+            "topicId": "bio_u3_organelles",
+            "topicName": "Cell organelles",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 10: Which organelle is primarily responsible for ATP synthesis in eukaryotic cells?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "Ribosome"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "Golgi apparatus"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "Mitochondrion"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "Lysosome"
+              }
+            ],
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Mitochondria carry out oxidative phosphorylation on the inner mitochondrial membrane, producing most of the cell's ATP. Ribosomes synthesise proteins and the Golgi modifies and packages them.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
           }
         ]
-      }
+      },
+      "validations": [
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cca586de-af51-44fd-961d-af72bb7a8c43",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_dd559c50-cc8e-4d6a-9ee1-4c0341dec540",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_3ed8d9da-9e53-4ecd-853f-42f17f52af4f",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_67f2dac6-7425-46c0-b0a5-f91119f975dc",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_cc9ddda6-5627-4c91-b038-11edefabd46a",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_70a0a36d-cced-4c3d-86a4-baea918c57a6",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9c628d99-ef9a-434f-9150-47e583e8c734",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_199508d7-6a9a-46f4-8639-d8d31c6368a0",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "duplicate_detection",
+          "result": "fail",
+          "details": {
+            "issues": [
+              "Duplicate stem"
+            ]
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_00bdec71-308e-4e64-8797-b507e91a63bc",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_fa502991-7630-499e-a450-cc7732412e79",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        }
+      ],
+      "status": "completed",
+      "model": null,
+      "mode": "offline_template"
+    },
+    {
+      "id": "a0472423-f73b-4ab8-a21e-d800f81ceaa1",
+      "examId": "exam_neet_ug",
+      "request": {
+        "examId": "exam_neet_ug",
+        "count": 10,
+        "difficulty": "medium",
+        "formats": [
+          "mcq"
+        ],
+        "includePYQ": false,
+        "includeAI": true,
+        "includeWeakOnly": false
+      },
+      "result": {
+        "questions": [
+          {
+            "id": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u3",
+            "chapterName": "Laws of Motion",
+            "topicId": "phy_u3_friction",
+            "topicName": "Friction",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 1: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "1 m/s²"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "2 m/s²"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "3 m/s²"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "5 m/s²"
+              }
+            ],
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u2",
+            "chapterName": "Kinematics",
+            "topicId": "phy_u2_projectile",
+            "topicName": "Projectile motion",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 2: A projectile is launched with velocity u at an angle θ to the horizontal. Which expression gives its maximum height?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "u² sin²θ / 2g"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "u² sin2θ / g"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "u² / 2g"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "u² cos²θ / 2g"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Only the vertical component u sinθ contributes to height. Using v² = u² − 2gh with final vertical velocity zero gives H = (u sinθ)²/(2g).",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "chem",
+            "subjectName": "Chemistry",
+            "chapterId": "chem_u3",
+            "chapterName": "Chemical Bonding and Molecular Structure",
+            "topicId": "chem_u3_hybrid",
+            "topicName": "Hybridisation",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 3: What is the hybridisation of the carbon atom in methane and what is the approximate H–C–H bond angle?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "sp², 120°"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "sp³, 109.5°"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "sp, 180°"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "sp³d, 90°"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Carbon has four sigma bonds and no lone pairs in methane, giving sp³ hybridisation and a tetrahedral geometry with bond angles of about 109.5°.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "bot",
+            "subjectName": "Botany",
+            "chapterId": "bio_u3",
+            "chapterName": "Cell Structure and Function",
+            "topicId": "bio_u3_organelles",
+            "topicName": "Cell organelles",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 4: Which organelle is primarily responsible for ATP synthesis in eukaryotic cells?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "Ribosome"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "Golgi apparatus"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "Mitochondrion"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "Lysosome"
+              }
+            ],
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Mitochondria carry out oxidative phosphorylation on the inner mitochondrial membrane, producing most of the cell's ATP. Ribosomes synthesise proteins and the Golgi modifies and packages them.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "zoo",
+            "subjectName": "Zoology",
+            "chapterId": "bio_u5",
+            "chapterName": "Human Physiology",
+            "topicId": "bio_u5_digestion",
+            "topicName": "Digestion and absorption",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 5: Which enzyme begins the digestion of proteins in the stomach?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "Trypsin"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "Pepsin"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "Amylase"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "Lipase"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Pepsinogen, secreted by gastric glands, is converted to pepsin by hydrochloric acid. Pepsin begins protein digestion in the acidic stomach; trypsin acts later in the small intestine.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_74f25376-39af-4137-8326-e929dc129b46",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u12",
+            "chapterName": "Current Electricity",
+            "topicId": "phy_u12_ohm",
+            "topicName": "Ohm's law",
+            "type": "numerical",
+            "difficulty": "medium",
+            "stem": "Practice variant 6: A resistor of 5 Ω carries a current of 2 A. Calculate the potential difference across it (in volts).",
+            "options": [],
+            "correctOptionIds": [],
+            "answerText": "10",
+            "explanation": "Applying Ohm's law, V = IR = 2 A × 5 Ω = 10 V. Check that the current is steady before applying the relationship.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u3",
+            "chapterName": "Laws of Motion",
+            "topicId": "phy_u3_friction",
+            "topicName": "Friction",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 7: Practice variant 1: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "1 m/s²"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "2 m/s²"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "3 m/s²"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "5 m/s²"
+              }
+            ],
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output",
+            "visibility": "published"
+          },
+          {
+            "id": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u3",
+            "chapterName": "Laws of Motion",
+            "topicId": "phy_u3_friction",
+            "topicName": "Friction",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 8: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "1 m/s²"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "2 m/s²"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "3 m/s²"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "5 m/s²"
+              }
+            ],
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "phy",
+            "subjectName": "Physics",
+            "chapterId": "phy_u2",
+            "chapterName": "Kinematics",
+            "topicId": "phy_u2_projectile",
+            "topicName": "Projectile motion",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 9: A projectile is launched with velocity u at an angle θ to the horizontal. Which expression gives its maximum height?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "u² sin²θ / 2g"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "u² sin2θ / g"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "u² / 2g"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "u² cos²θ / 2g"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Only the vertical component u sinθ contributes to height. Using v² = u² − 2gh with final vertical velocity zero gives H = (u sinθ)²/(2g).",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          },
+          {
+            "id": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+            "examId": "exam_neet_ug",
+            "examVersionId": "neet_ug_2026_notified",
+            "subjectId": "chem",
+            "subjectName": "Chemistry",
+            "chapterId": "chem_u3",
+            "chapterName": "Chemical Bonding and Molecular Structure",
+            "topicId": "chem_u3_hybrid",
+            "topicName": "Hybridisation",
+            "type": "mcq",
+            "difficulty": "medium",
+            "stem": "Practice variant 10: What is the hybridisation of the carbon atom in methane and what is the approximate H–C–H bond angle?",
+            "options": [
+              {
+                "id": "a",
+                "label": "A",
+                "text": "sp², 120°"
+              },
+              {
+                "id": "b",
+                "label": "B",
+                "text": "sp³, 109.5°"
+              },
+              {
+                "id": "c",
+                "label": "C",
+                "text": "sp, 180°"
+              },
+              {
+                "id": "d",
+                "label": "D",
+                "text": "sp³d, 90°"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Carbon has four sigma bonds and no lone pairs in methane, giving sp³ hybridisation and a tetrahedral geometry with bond angles of about 109.5°.",
+            "sourceType": "ai_generated",
+            "verificationStatus": "unverified",
+            "sourceLabel": "Offline template — not an official PYQ and not a live model output"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_06e36ddf-c756-4700-9ab2-6b3b6ac276e1",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_525f2ea1-6232-47b1-a887-841dce8145ac",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6dce9b06-1337-42f8-b58f-65b4cdee898d",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_994822a5-c729-4208-928f-6d27d7b6af6d",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_9d99a959-de93-4394-af34-38f4f0cecf57",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_74f25376-39af-4137-8326-e929dc129b46",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_6245256f-613d-4a34-81b8-8f927cebd0e2",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_c6eaedd2-1e2d-49f9-b2bd-1e0aecddfb79",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_056203e6-9724-435b-999c-0a65a0a90687",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "schema",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "syllabus_relevance",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "factual_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "answer_correctness",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "option_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "ambiguity_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "duplicate_detection",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "difficulty_validation",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        },
+        {
+          "questionKey": "gen_52e7df12-400a-40dc-89a1-ede8eebc1999",
+          "stage": "explanation_verification",
+          "result": "pass",
+          "details": {
+            "issues": []
+          }
+        }
+      ],
+      "status": "completed",
+      "model": null,
+      "mode": "offline_template"
     }
   ],
-  "activity": [
+  "plans": [
     {
-      "activityDate": "2026-12-10",
-      "questionsSolved": 0,
-      "studySeconds": 12,
-      "testsCompleted": 1,
-      "meaningfulActivity": false
+      "examId": "exam_neet_ug",
+      "config": {
+        "examId": "exam_neet_ug",
+        "targetDate": "2027-05-02",
+        "dailyHours": 2,
+        "availableDays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "weakTopics": [
+          "friction"
+        ],
+        "completedChapters": [],
+        "revisionFrequencyDays": 7
+      },
+      "tasks": [
+        {
+          "id": "study-phy_u1-2026-12-10",
+          "date": "2026-12-10",
+          "title": "Study Physics: Physics and Measurement",
+          "type": "study",
+          "done": true,
+          "topicId": "phy_u1",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u1-2026-12-10",
+          "date": "2026-12-10",
+          "title": "Practice 20 questions from Physics and Measurement",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u1",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u2-2026-12-11",
+          "date": "2026-12-11",
+          "title": "Study Physics: Kinematics",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u2",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u2-2026-12-11",
+          "date": "2026-12-11",
+          "title": "Practice 20 questions from Kinematics",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u2",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u3-2026-12-12",
+          "date": "2026-12-12",
+          "title": "Study Physics: Laws of Motion",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u3",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u3-2026-12-12",
+          "date": "2026-12-12",
+          "title": "Practice 20 questions from Laws of Motion",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u3",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u4-2026-12-13",
+          "date": "2026-12-13",
+          "title": "Study Physics: Work, Energy and Power",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u4",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u4-2026-12-13",
+          "date": "2026-12-13",
+          "title": "Practice 20 questions from Work, Energy and Power",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u4",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u5-2026-12-14",
+          "date": "2026-12-14",
+          "title": "Study Physics: Rotational Motion",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u5",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u5-2026-12-14",
+          "date": "2026-12-14",
+          "title": "Practice 20 questions from Rotational Motion",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u5",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u6-2026-12-15",
+          "date": "2026-12-15",
+          "title": "Study Physics: Gravitation",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u6",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u6-2026-12-15",
+          "date": "2026-12-15",
+          "title": "Practice 20 questions from Gravitation",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u6",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u7-2026-12-16",
+          "date": "2026-12-16",
+          "title": "Study Physics: Properties of Solids and Liquids",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u7",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u7-2026-12-16",
+          "date": "2026-12-16",
+          "title": "Practice 20 questions from Properties of Solids and Liquids",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u7",
+          "subjectId": "phy"
+        },
+        {
+          "id": "rev-2026-12-17",
+          "date": "2026-12-17",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "study-phy_u8-2026-12-17",
+          "date": "2026-12-17",
+          "title": "Study Physics: Thermodynamics",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u8",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u8-2026-12-17",
+          "date": "2026-12-17",
+          "title": "Practice 20 questions from Thermodynamics",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u8",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u9-2026-12-18",
+          "date": "2026-12-18",
+          "title": "Study Physics: Kinetic Theory of Gases",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u9",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u9-2026-12-18",
+          "date": "2026-12-18",
+          "title": "Practice 20 questions from Kinetic Theory of Gases",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u9",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u10-2026-12-19",
+          "date": "2026-12-19",
+          "title": "Study Physics: Oscillations and Waves",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u10",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u10-2026-12-19",
+          "date": "2026-12-19",
+          "title": "Practice 20 questions from Oscillations and Waves",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u10",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u11-2026-12-20",
+          "date": "2026-12-20",
+          "title": "Study Physics: Electrostatics",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u11",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u11-2026-12-20",
+          "date": "2026-12-20",
+          "title": "Practice 20 questions from Electrostatics",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u11",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u12-2026-12-21",
+          "date": "2026-12-21",
+          "title": "Study Physics: Current Electricity",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u12",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u12-2026-12-21",
+          "date": "2026-12-21",
+          "title": "Practice 20 questions from Current Electricity",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u12",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u13-2026-12-22",
+          "date": "2026-12-22",
+          "title": "Study Physics: Magnetic Effects of Current and Magnetism",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u13",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u13-2026-12-22",
+          "date": "2026-12-22",
+          "title": "Practice 20 questions from Magnetic Effects of Current and Magnetism",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u13",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u14-2026-12-23",
+          "date": "2026-12-23",
+          "title": "Study Physics: Electromagnetic Induction and Alternating Currents",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u14",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u14-2026-12-23",
+          "date": "2026-12-23",
+          "title": "Practice 20 questions from Electromagnetic Induction and Alternating Currents",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u14",
+          "subjectId": "phy"
+        },
+        {
+          "id": "rev-2026-12-24",
+          "date": "2026-12-24",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "mock-2026-12-24",
+          "date": "2026-12-24",
+          "title": "Full-length mock test with review",
+          "type": "mock",
+          "done": false
+        },
+        {
+          "id": "study-phy_u15-2026-12-24",
+          "date": "2026-12-24",
+          "title": "Study Physics: Electromagnetic Waves",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u15",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u15-2026-12-24",
+          "date": "2026-12-24",
+          "title": "Practice 20 questions from Electromagnetic Waves",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u15",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u16-2026-12-25",
+          "date": "2026-12-25",
+          "title": "Study Physics: Optics",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u16",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u16-2026-12-25",
+          "date": "2026-12-25",
+          "title": "Practice 20 questions from Optics",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u16",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u17-2026-12-26",
+          "date": "2026-12-26",
+          "title": "Study Physics: Dual Nature of Matter and Radiation",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u17",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u17-2026-12-26",
+          "date": "2026-12-26",
+          "title": "Practice 20 questions from Dual Nature of Matter and Radiation",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u17",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u18-2026-12-27",
+          "date": "2026-12-27",
+          "title": "Study Physics: Atoms and Nuclei",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u18",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u18-2026-12-27",
+          "date": "2026-12-27",
+          "title": "Practice 20 questions from Atoms and Nuclei",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u18",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u19-2026-12-28",
+          "date": "2026-12-28",
+          "title": "Study Physics: Electronic Devices",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u19",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u19-2026-12-28",
+          "date": "2026-12-28",
+          "title": "Practice 20 questions from Electronic Devices",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u19",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-phy_u20-2026-12-29",
+          "date": "2026-12-29",
+          "title": "Study Physics: Experimental Skills",
+          "type": "study",
+          "done": false,
+          "topicId": "phy_u20",
+          "subjectId": "phy"
+        },
+        {
+          "id": "practice-phy_u20-2026-12-29",
+          "date": "2026-12-29",
+          "title": "Practice 20 questions from Experimental Skills",
+          "type": "practice",
+          "done": false,
+          "topicId": "phy_u20",
+          "subjectId": "phy"
+        },
+        {
+          "id": "study-chem_u1-2026-12-30",
+          "date": "2026-12-30",
+          "title": "Study Chemistry: Some Basic Concepts in Chemistry",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u1",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u1-2026-12-30",
+          "date": "2026-12-30",
+          "title": "Practice 20 questions from Some Basic Concepts in Chemistry",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u1",
+          "subjectId": "chem"
+        },
+        {
+          "id": "rev-2026-12-31",
+          "date": "2026-12-31",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "study-chem_u2-2026-12-31",
+          "date": "2026-12-31",
+          "title": "Study Chemistry: Atomic Structure",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u2",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u2-2026-12-31",
+          "date": "2026-12-31",
+          "title": "Practice 20 questions from Atomic Structure",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u2",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u3-2027-01-01",
+          "date": "2027-01-01",
+          "title": "Study Chemistry: Chemical Bonding and Molecular Structure",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u3",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u3-2027-01-01",
+          "date": "2027-01-01",
+          "title": "Practice 20 questions from Chemical Bonding and Molecular Structure",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u3",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u4-2027-01-02",
+          "date": "2027-01-02",
+          "title": "Study Chemistry: Chemical Thermodynamics",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u4",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u4-2027-01-02",
+          "date": "2027-01-02",
+          "title": "Practice 20 questions from Chemical Thermodynamics",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u4",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u5-2027-01-03",
+          "date": "2027-01-03",
+          "title": "Study Chemistry: Solutions",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u5",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u5-2027-01-03",
+          "date": "2027-01-03",
+          "title": "Practice 20 questions from Solutions",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u5",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u6-2027-01-04",
+          "date": "2027-01-04",
+          "title": "Study Chemistry: Equilibrium",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u6",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u6-2027-01-04",
+          "date": "2027-01-04",
+          "title": "Practice 20 questions from Equilibrium",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u6",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u7-2027-01-05",
+          "date": "2027-01-05",
+          "title": "Study Chemistry: Redox Reactions and Electrochemistry",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u7",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u7-2027-01-05",
+          "date": "2027-01-05",
+          "title": "Practice 20 questions from Redox Reactions and Electrochemistry",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u7",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u8-2027-01-06",
+          "date": "2027-01-06",
+          "title": "Study Chemistry: Chemical Kinetics",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u8",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u8-2027-01-06",
+          "date": "2027-01-06",
+          "title": "Practice 20 questions from Chemical Kinetics",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u8",
+          "subjectId": "chem"
+        },
+        {
+          "id": "rev-2027-01-07",
+          "date": "2027-01-07",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "mock-2027-01-07",
+          "date": "2027-01-07",
+          "title": "Full-length mock test with review",
+          "type": "mock",
+          "done": false
+        },
+        {
+          "id": "study-chem_u9-2027-01-07",
+          "date": "2027-01-07",
+          "title": "Study Chemistry: Classification of Elements and Periodicity",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u9",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u9-2027-01-07",
+          "date": "2027-01-07",
+          "title": "Practice 20 questions from Classification of Elements and Periodicity",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u9",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u10-2027-01-08",
+          "date": "2027-01-08",
+          "title": "Study Chemistry: p-Block Elements",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u10",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u10-2027-01-08",
+          "date": "2027-01-08",
+          "title": "Practice 20 questions from p-Block Elements",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u10",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u11-2027-01-09",
+          "date": "2027-01-09",
+          "title": "Study Chemistry: d- and f-Block Elements",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u11",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u11-2027-01-09",
+          "date": "2027-01-09",
+          "title": "Practice 20 questions from d- and f-Block Elements",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u11",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u12-2027-01-10",
+          "date": "2027-01-10",
+          "title": "Study Chemistry: Co-ordination Compounds",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u12",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u12-2027-01-10",
+          "date": "2027-01-10",
+          "title": "Practice 20 questions from Co-ordination Compounds",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u12",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u13-2027-01-11",
+          "date": "2027-01-11",
+          "title": "Study Chemistry: Purification and Characterisation",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u13",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u13-2027-01-11",
+          "date": "2027-01-11",
+          "title": "Practice 20 questions from Purification and Characterisation",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u13",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u14-2027-01-12",
+          "date": "2027-01-12",
+          "title": "Study Chemistry: Basic Principles of Organic Chemistry",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u14",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u14-2027-01-12",
+          "date": "2027-01-12",
+          "title": "Practice 20 questions from Basic Principles of Organic Chemistry",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u14",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u15-2027-01-13",
+          "date": "2027-01-13",
+          "title": "Study Chemistry: Hydrocarbons",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u15",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u15-2027-01-13",
+          "date": "2027-01-13",
+          "title": "Practice 20 questions from Hydrocarbons",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u15",
+          "subjectId": "chem"
+        },
+        {
+          "id": "rev-2027-01-14",
+          "date": "2027-01-14",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "study-chem_u16-2027-01-14",
+          "date": "2027-01-14",
+          "title": "Study Chemistry: Organic Compounds Containing Halogens",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u16",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u16-2027-01-14",
+          "date": "2027-01-14",
+          "title": "Practice 20 questions from Organic Compounds Containing Halogens",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u16",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u17-2027-01-15",
+          "date": "2027-01-15",
+          "title": "Study Chemistry: Organic Compounds Containing Oxygen",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u17",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u17-2027-01-15",
+          "date": "2027-01-15",
+          "title": "Practice 20 questions from Organic Compounds Containing Oxygen",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u17",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u18-2027-01-16",
+          "date": "2027-01-16",
+          "title": "Study Chemistry: Organic Compounds Containing Nitrogen",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u18",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u18-2027-01-16",
+          "date": "2027-01-16",
+          "title": "Practice 20 questions from Organic Compounds Containing Nitrogen",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u18",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u19-2027-01-17",
+          "date": "2027-01-17",
+          "title": "Study Chemistry: Biomolecules",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u19",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u19-2027-01-17",
+          "date": "2027-01-17",
+          "title": "Practice 20 questions from Biomolecules",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u19",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-chem_u20-2027-01-18",
+          "date": "2027-01-18",
+          "title": "Study Chemistry: Principles Related to Practical Chemistry",
+          "type": "study",
+          "done": false,
+          "topicId": "chem_u20",
+          "subjectId": "chem"
+        },
+        {
+          "id": "practice-chem_u20-2027-01-18",
+          "date": "2027-01-18",
+          "title": "Practice 20 questions from Principles Related to Practical Chemistry",
+          "type": "practice",
+          "done": false,
+          "topicId": "chem_u20",
+          "subjectId": "chem"
+        },
+        {
+          "id": "study-bio_u1-2027-01-19",
+          "date": "2027-01-19",
+          "title": "Study Biology: Diversity in Living World",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u1",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u1-2027-01-19",
+          "date": "2027-01-19",
+          "title": "Practice 20 questions from Diversity in Living World",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u1",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u2-2027-01-20",
+          "date": "2027-01-20",
+          "title": "Study Biology: Structural Organisation in Animals and Plants",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u2",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u2-2027-01-20",
+          "date": "2027-01-20",
+          "title": "Practice 20 questions from Structural Organisation in Animals and Plants",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u2",
+          "subjectId": "bio"
+        },
+        {
+          "id": "rev-2027-01-21",
+          "date": "2027-01-21",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "mock-2027-01-21",
+          "date": "2027-01-21",
+          "title": "Full-length mock test with review",
+          "type": "mock",
+          "done": false
+        },
+        {
+          "id": "study-bio_u3-2027-01-21",
+          "date": "2027-01-21",
+          "title": "Study Biology: Cell Structure and Function",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u3",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u3-2027-01-21",
+          "date": "2027-01-21",
+          "title": "Practice 20 questions from Cell Structure and Function",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u3",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u4-2027-01-22",
+          "date": "2027-01-22",
+          "title": "Study Biology: Plant Physiology",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u4",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u4-2027-01-22",
+          "date": "2027-01-22",
+          "title": "Practice 20 questions from Plant Physiology",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u4",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u5-2027-01-23",
+          "date": "2027-01-23",
+          "title": "Study Biology: Human Physiology",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u5",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u5-2027-01-23",
+          "date": "2027-01-23",
+          "title": "Practice 20 questions from Human Physiology",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u5",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u6-2027-01-24",
+          "date": "2027-01-24",
+          "title": "Study Biology: Reproduction",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u6",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u6-2027-01-24",
+          "date": "2027-01-24",
+          "title": "Practice 20 questions from Reproduction",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u6",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u7-2027-01-25",
+          "date": "2027-01-25",
+          "title": "Study Biology: Genetics and Evolution",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u7",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u7-2027-01-25",
+          "date": "2027-01-25",
+          "title": "Practice 20 questions from Genetics and Evolution",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u7",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u8-2027-01-26",
+          "date": "2027-01-26",
+          "title": "Study Biology: Biology and Human Welfare",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u8",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u8-2027-01-26",
+          "date": "2027-01-26",
+          "title": "Practice 20 questions from Biology and Human Welfare",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u8",
+          "subjectId": "bio"
+        },
+        {
+          "id": "study-bio_u9-2027-01-27",
+          "date": "2027-01-27",
+          "title": "Study Biology: Biotechnology and Its Applications",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u9",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u9-2027-01-27",
+          "date": "2027-01-27",
+          "title": "Practice 20 questions from Biotechnology and Its Applications",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u9",
+          "subjectId": "bio"
+        },
+        {
+          "id": "rev-2027-01-28",
+          "date": "2027-01-28",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "study-bio_u10-2027-01-28",
+          "date": "2027-01-28",
+          "title": "Study Biology: Ecology and Environment",
+          "type": "study",
+          "done": false,
+          "topicId": "bio_u10",
+          "subjectId": "bio"
+        },
+        {
+          "id": "practice-bio_u10-2027-01-28",
+          "date": "2027-01-28",
+          "title": "Practice 20 questions from Ecology and Environment",
+          "type": "practice",
+          "done": false,
+          "topicId": "bio_u10",
+          "subjectId": "bio"
+        },
+        {
+          "id": "revision-2027-01-29",
+          "date": "2027-01-29",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "revision-2027-01-30",
+          "date": "2027-01-30",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "revision-2027-01-31",
+          "date": "2027-01-31",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "revision-2027-02-01",
+          "date": "2027-02-01",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "revision-2027-02-02",
+          "date": "2027-02-02",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "revision-2027-02-03",
+          "date": "2027-02-03",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "rev-2027-02-04",
+          "date": "2027-02-04",
+          "title": "Revise completed chapters and incorrect questions",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "mock-2027-02-04",
+          "date": "2027-02-04",
+          "title": "Full-length mock test with review",
+          "type": "mock",
+          "done": false
+        },
+        {
+          "id": "revision-2027-02-04",
+          "date": "2027-02-04",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        },
+        {
+          "id": "revision-2027-02-05",
+          "date": "2027-02-05",
+          "title": "Targeted revision of weak topics",
+          "type": "revision",
+          "done": false
+        }
+      ],
+      "status": "active",
+      "id": "caa2cf32-6725-4a39-aa60-0c8334cca8c5"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "c2121065-c23a-4175-8fc3-306f8f2afb5d",
+      "examId": "exam_neet_ug",
+      "title": "Explain friction with an example",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Explain friction with an example",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "Retrieved verified material (AI provider is not configured, so this is a citation-only answer):\n\n[1] PrepVela expert sample · Physics / Laws of Motion / q_sample_phy_001\nA block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block? Explanation: Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.\n\nOpen the cited question in practice to work through it step by step.",
+          "contextRefs": [
+            "PrepVela expert sample · Physics / Laws of Motion / q_sample_phy_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c61e4ddd-4cff-4d80-ae61-4f8f031346db",
+      "examId": "exam_neet_ug",
+      "title": "What is the capital of France?",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the capital of France?",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "I could not find a verified source for that question in your syllabus and question bank, so I won't guess. Try asking about a specific chapter or topic from your course.",
+          "contextRefs": []
+        }
+      ]
+    },
+    {
+      "id": "76bbb834-4fde-4783-8717-0da5a47a6702",
+      "examId": "exam_neet_ug",
+      "title": "Explain friction with an example",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Explain friction with an example",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "Retrieved verified material (AI provider is not configured, so this is a citation-only answer):\n\n[1] PrepVela expert sample · Physics / Laws of Motion / q_sample_phy_001\nA block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block? Explanation: Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.\n\n[2] PrepVela expert sample · Physics / Laws of Motion / gen_cca586de-af51-44fd-961d-af72bb7a8c43\nPractice variant 1: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block? Explanation: Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.\n\nOpen the cited question in practice to work through it step by step.",
+          "contextRefs": [
+            "PrepVela expert sample · Physics / Laws of Motion / q_sample_phy_001",
+            "PrepVela expert sample · Physics / Laws of Motion / gen_cca586de-af51-44fd-961d-af72bb7a8c43"
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Which Biology chapters are weak?",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "Retrieved verified material (AI provider is not configured, so this is a citation-only answer):\n\n[1] NMC/NTA 2026 notified syllabus · Biology / unit 1\nUnit 1: Diversity in Living World\n\n[2] NMC/NTA 2026 notified syllabus · Biology / unit 2\nUnit 2: Structural Organisation in Animals and Plants\n\n[3] NMC/NTA 2026 notified syllabus · Biology / unit 3\nUnit 3: Cell Structure and Function\n\n[4] NMC/NTA 2026 notified syllabus · Biology / unit 4\nUnit 4: Plant Physiology\n\n[5] NMC/NTA 2026 notified syllabus · Biology / unit 5\nUnit 5: Human Physiology\n\nOpen the cited question in practice to work through it step by step.",
+          "contextRefs": [
+            "NMC/NTA 2026 notified syllabus · Biology / unit 1",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 2",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 3",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 4",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 5"
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Which Biology chapters are weak?",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "Retrieved verified material (AI provider is not configured, so this is a citation-only answer):\n\n[1] NMC/NTA 2026 notified syllabus · Biology / unit 1\nUnit 1: Diversity in Living World\n\n[2] NMC/NTA 2026 notified syllabus · Biology / unit 2\nUnit 2: Structural Organisation in Animals and Plants\n\n[3] NMC/NTA 2026 notified syllabus · Biology / unit 3\nUnit 3: Cell Structure and Function\n\n[4] NMC/NTA 2026 notified syllabus · Biology / unit 4\nUnit 4: Plant Physiology\n\n[5] NMC/NTA 2026 notified syllabus · Biology / unit 5\nUnit 5: Human Physiology\n\nOpen the cited question in practice to work through it step by step.",
+          "contextRefs": [
+            "NMC/NTA 2026 notified syllabus · Biology / unit 1",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 2",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 3",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 4",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 5"
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Which Biology chapters are weak?",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "Retrieved verified material (AI provider is not configured, so this is a citation-only answer):\n\n[1] NMC/NTA 2026 notified syllabus · Biology / unit 1\nUnit 1: Diversity in Living World\n\n[2] NMC/NTA 2026 notified syllabus · Biology / unit 2\nUnit 2: Structural Organisation in Animals and Plants\n\n[3] NMC/NTA 2026 notified syllabus · Biology / unit 3\nUnit 3: Cell Structure and Function\n\n[4] NMC/NTA 2026 notified syllabus · Biology / unit 4\nUnit 4: Plant Physiology\n\n[5] NMC/NTA 2026 notified syllabus · Biology / unit 5\nUnit 5: Human Physiology\n\nOpen the cited question in practice to work through it step by step.",
+          "contextRefs": [
+            "NMC/NTA 2026 notified syllabus · Biology / unit 1",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 2",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 3",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 4",
+            "NMC/NTA 2026 notified syllabus · Biology / unit 5"
+          ]
+        },
+        {
+          "role": "user",
+          "content": "What should I study today?",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "I could not find a verified source for that question in your syllabus and question bank, so I won't guess. Try asking about a specific chapter or topic from your course.",
+          "contextRefs": []
+        },
+        {
+          "role": "user",
+          "content": "What should I study today?",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "I could not find a verified source for that question in your syllabus and question bank, so I won't guess. Try asking about a specific chapter or topic from your course.",
+          "contextRefs": []
+        },
+        {
+          "role": "user",
+          "content": "Explain friction with an example",
+          "contextRefs": []
+        },
+        {
+          "role": "assistant",
+          "content": "Retrieved verified material (AI provider is not configured, so this is a citation-only answer):\n\n[1] PrepVela expert sample · Physics / Laws of Motion / q_sample_phy_001\nA block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block? Explanation: Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.\n\n[2] PrepVela expert sample · Physics / Laws of Motion / gen_cca586de-af51-44fd-961d-af72bb7a8c43\nPractice variant 1: A block of mass 2 kg is pulled along a rough horizontal surface with a constant horizontal force of 10 N. If the coefficient of kinetic friction is 0.2 and g = 10 m/s², what is the acceleration of the block? Explanation: Kinetic friction = μmg = 0.2 × 2 × 10 = 4 N. Net force = 10 − 4 = 6 N, so acceleration = 6/2 = 3 m/s². Always draw the free-body diagram before substituting values.\n\nOpen the cited question in practice to work through it step by step.",
+          "contextRefs": [
+            "PrepVela expert sample · Physics / Laws of Motion / q_sample_phy_001",
+            "PrepVela expert sample · Physics / Laws of Motion / gen_cca586de-af51-44fd-961d-af72bb7a8c43"
+          ]
+        }
+      ]
     }
   ]
 }

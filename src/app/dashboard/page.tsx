@@ -85,6 +85,8 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-3">
         <Link href="/practice"><Button className="w-full">Practice</Button></Link>
         <Link href="/mock"><Button variant="outline" className="w-full">Full mock</Button></Link>
+        <Link href="/planner"><Button variant="outline" className="w-full">Study planner</Button></Link>
+        <Link href="/ai-lab"><Button variant="outline" className="w-full">AI question lab</Button></Link>
       </div>
 
       <Card>

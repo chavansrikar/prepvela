@@ -1,7 +1,8 @@
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "./db";
 import {
-  dailyActivity, examResults, examSessions, questionAttempts, questions,
+  aiConversations, aiGenerations, aiMessages, aiValidations, dailyActivity,
+  examResults, examSessions, questionAttempts, questions, studyPlans,
   studentProfiles, studentResponses, users,
 } from "./schema";
 import { scoreSession } from "@/lib/scoring";
@@ -316,5 +317,94 @@ export const neonStore = {
       chapterName: r.chapterName ?? undefined, topicName: r.topicName ?? undefined,
       difficulty: r.difficulty ?? "medium", at: r.at.toISOString(),
     }));
+  },
+
+  // Phase 3
+  async createGeneration(userId: string, record: Record<string, unknown>) {
+    const [row] = await db().insert(aiGenerations).values({
+      userId, examId: String(record.examId ?? ACTIVE_EXAM_CONFIG.examId),
+      request: (record.request ?? {}) as Record<string, unknown>,
+      result: (record.result ?? {}) as Record<string, unknown>,
+      status: String(record.status ?? "completed"), model: record.model as string | null ?? null,
+      mode: record.mode as string | null ?? null,
+    }).returning();
+    const validations = (record.validations ?? []) as Array<Record<string, unknown>>;
+    if (validations.length) {
+      await db().insert(aiValidations).values(validations.map((v) => ({
+        generationId: row.id, questionKey: String(v.questionKey ?? ""),
+        stage: String(v.stage ?? ""), result: String(v.result ?? ""),
+        details: (v.details ?? {}) as Record<string, unknown>,
+      })));
+    }
+    return { ...record, id: row.id, createdAt: row.createdAt.toISOString() };
+  },
+
+  async getGeneration(userId: string, id: string) {
+    const [row] = await db().select().from(aiGenerations).where(and(eq(aiGenerations.id, id), eq(aiGenerations.userId, userId))).limit(1);
+    if (!row) return null;
+    const validations = await db().select().from(aiValidations).where(eq(aiValidations.generationId, row.id));
+    return { ...row, validations };
+  },
+
+  async listGenerations(userId: string) {
+    return db().select().from(aiGenerations).where(eq(aiGenerations.userId, userId)).orderBy(desc(aiGenerations.createdAt)).limit(50);
+  },
+
+  async approveGeneratedQuestion(userId: string, generationId: string, key: string) {
+    const generation = await this.getGeneration(userId, generationId);
+    if (!generation) return null;
+    const result = generation.result as { questions?: Question[] };
+    const q = (result.questions ?? []).find((item) => item.id === key);
+    if (!q) return null;
+    const [row] = await db().insert(questions).values({
+      examId: q.examId ?? ACTIVE_EXAM_CONFIG.examId, examVersionId: q.examVersionId ?? ACTIVE_EXAM_CONFIG.versionId,
+      subjectId: q.subjectId, subjectName: q.subjectName, chapterId: q.chapterId ?? null,
+      chapterName: q.chapterName ?? null, topicId: q.topicId ?? null, topicName: q.topicName ?? null,
+      questionType: q.type, difficulty: q.difficulty, stem: q.stem,
+      options: q.options, correctOptionIds: q.correctOptionIds, answerText: q.answerText ?? null,
+      explanation: q.explanation, sourceType: "ai_generated", verificationStatus: "owner_approved",
+      sourceLabel: q.sourceLabel ?? null, visibility: "published", dropped: false,
+    }).onConflictDoNothing().returning();
+    return { id: row?.id ?? q.id, approvedBy: userId };
+  },
+
+  async createPlan(userId: string, record: Record<string, unknown>) {
+    const [row] = await db().insert(studyPlans).values({
+      userId, examId: String(record.examId ?? ACTIVE_EXAM_CONFIG.examId),
+      config: (record.config ?? {}) as Record<string, unknown>,
+      tasks: (record.tasks ?? []) as Record<string, unknown>[],
+    }).returning();
+    return { ...record, id: row.id, generatedAt: row.generatedAt.toISOString() };
+  },
+
+  async getPlans(userId: string) {
+    return db().select().from(studyPlans).where(eq(studyPlans.userId, userId)).orderBy(desc(studyPlans.generatedAt)).limit(20);
+  },
+
+  async updatePlan(userId: string, id: string, tasks: Record<string, unknown>[]) {
+    const [row] = await db().update(studyPlans).set({ tasks }).where(and(eq(studyPlans.id, id), eq(studyPlans.userId, userId))).returning();
+    return row ?? null;
+  },
+
+  async createConversation(userId: string, examId: string, title: string) {
+    const [row] = await db().insert(aiConversations).values({ userId, examId, title }).returning();
+    return { id: row.id, title: row.title, messages: [] };
+  },
+
+  async getConversation(userId: string, id: string) {
+    const [row] = await db().select().from(aiConversations).where(and(eq(aiConversations.id, id), eq(aiConversations.userId, userId))).limit(1);
+    if (!row) return null;
+    const messages = await db().select().from(aiMessages).where(eq(aiMessages.conversationId, row.id));
+    return { ...row, messages };
+  },
+
+  async appendMessage(userId: string, conversationId: string, message: Record<string, unknown>) {
+    const convo = await this.getConversation(userId, conversationId);
+    if (!convo) return null;
+    await db().insert(aiMessages).values({
+      conversationId, role: String(message.role), content: String(message.content),
+      contextRefs: (message.contextRefs ?? []) as Record<string, unknown>[],
+    });
+    return { ...convo, messages: [...convo.messages, message] };
   },
 };

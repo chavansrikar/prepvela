@@ -63,6 +63,7 @@ git push -u origin main
    - `DATABASE_URL` = Neon pooled connection string
    - `AUTH_SECRET` = random 32-byte value
    - `AUTH_TRUST_HOST` = `true`
+   - Optional: `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` (enables live model calls; without them the AI lab uses clearly-labelled offline templates and the mentor is retrieval-only)
 4. Deploy. Each push to `main` deploys automatically.
 
 **CLI (if you have a token):**

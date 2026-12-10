@@ -130,6 +130,55 @@ export const dailyActivity = pgTable("daily_activity", {
   meaningfulActivity: boolean("meaningful_activity").notNull().default(false),
 }, (t) => [uniqueIndex("daily_activity_user_exam_date_idx").on(t.userId, t.examId, t.activityDate)]);
 
+export const aiGenerations = pgTable("ai_generations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  examId: text("exam_id").notNull(),
+  request: jsonb("request").notNull(),
+  result: jsonb("result").notNull().default({}),
+  status: text("status").notNull().default("completed"),
+  model: text("model"),
+  mode: text("mode"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const aiValidations = pgTable("ai_validations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  generationId: uuid("generation_id").notNull().references(() => aiGenerations.id, { onDelete: "cascade" }),
+  questionKey: text("question_key").notNull(),
+  stage: text("stage").notNull(),
+  result: text("result").notNull(),
+  details: jsonb("details").notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const studyPlans = pgTable("study_plans", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  examId: text("exam_id").notNull(),
+  config: jsonb("config").notNull(),
+  tasks: jsonb("tasks").notNull().default([]),
+  status: text("status").notNull().default("active"),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const aiConversations = pgTable("ai_conversations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  examId: text("exam_id"),
+  title: text("title"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const aiMessages = pgTable("ai_messages", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  conversationId: uuid("conversation_id").notNull().references(() => aiConversations.id, { onDelete: "cascade" }),
+  role: text("role").notNull(),
+  content: text("content").notNull(),
+  contextRefs: jsonb("context_refs").notNull().default([]),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const auditLogs = pgTable("audit_logs", {
   id: uuid("id").primaryKey().defaultRandom(),
   actorId: uuid("actor_id").references(() => users.id),

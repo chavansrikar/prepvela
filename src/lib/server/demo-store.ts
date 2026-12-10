@@ -47,6 +47,9 @@ interface State {
   sessions: Record<string, DemoSession>;
   results: Array<{ id: string; sessionId: string; at: string; score: SessionScore }>;
   activity: Array<{ activityDate: string; questionsSolved: number; studySeconds: number; testsCompleted: number; meaningfulActivity: boolean }>;
+  generations: Array<Record<string, unknown>>;
+  plans: Array<Record<string, unknown>>;
+  conversations: Array<Record<string, unknown>>;
 }
 
 const emptyState = (): State => ({
@@ -55,6 +58,9 @@ const emptyState = (): State => ({
   sessions: {},
   results: [],
   activity: [],
+  generations: [],
+  plans: [],
+  conversations: [],
 });
 
 let memory: State | null = null;
@@ -220,4 +226,51 @@ export async function getMistakes() {
 
 export async function isDemoMode() {
   return process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
+}
+
+export async function saveGeneration(record: Record<string, unknown>) {
+  const state = await read();
+  state.generations.push(record);
+  await write(state);
+  return record;
+}
+export async function getGeneration(id: string) {
+  return (await read()).generations.find((g) => g.id === id) ?? null;
+}
+export async function listGenerations() {
+  return (await read()).generations;
+}
+export async function savePlan(record: Record<string, unknown>) {
+  const state = await read();
+  state.plans.push(record);
+  await write(state);
+  return record;
+}
+export async function getPlans() {
+  return (await read()).plans;
+}
+export async function updatePlan(id: string, tasks: unknown[]) {
+  const state = await read();
+  const plan = state.plans.find((p) => p.id === id);
+  if (!plan) return null;
+  plan.tasks = tasks;
+  await write(state);
+  return plan;
+}
+export async function saveConversation(record: Record<string, unknown>) {
+  const state = await read();
+  state.conversations.push(record);
+  await write(state);
+  return record;
+}
+export async function getConversation(id: string) {
+  return (await read()).conversations.find((c) => c.id === id) ?? null;
+}
+export async function appendMessage(conversationId: string, message: Record<string, unknown>) {
+  const state = await read();
+  const convo = state.conversations.find((c) => c.id === conversationId);
+  if (!convo) return null;
+  convo.messages = [...((convo.messages as unknown[]) ?? []), message];
+  await write(state);
+  return convo;
 }

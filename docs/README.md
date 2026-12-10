@@ -21,6 +21,8 @@
 | 12 | [Blockers & limitations](blockers.md) | Research limitations and open decisions |
 | 13 | [PYQ & legal sources](13-pyq-research.md) | Official holdings, copyright, verification workflow, corrected coverage plan |
 | 14 | [Phase 2 report](14-phase2-report.md) | Implemented modules, test results, bugs fixed, limitations, next steps |
+| 15 | [Production readiness](15-production-readiness.md) | Neon pivot, deploy status, verification, remaining work |
+| 16 | [Phase 3 report](16-phase3-report.md) | AI generation pipeline, grounded mentor, planner, smoke tests |
 
 ## Implementation (Phase 2, in progress)
 
