@@ -8,12 +8,15 @@ import {
   listGenerations as demoListGenerations, savePlan as demoSavePlan,
   getPlans as demoGetPlans, updatePlan as demoUpdatePlan,
   saveConversation as demoSaveConversation, getConversation as demoGetConversation,
-  appendMessage as demoAppendMessage,
+  appendMessage as demoAppendMessage, savePaper as demoSavePaper,
+  listPapers as demoListPapers, getPaper as demoGetPaper,
+  publishPaper as demoPublishPaper,
   demoQuestions, demoConfig,
 } from "./demo-store";
 import { neonStore, type SessionInfo, type StoredResult } from "./neon-store";
 import { isProductionData } from "./db";
 import type { AttemptSource, Question, SessionScore, StudentProfile } from "@/lib/types";
+import type { DigitizedQuestionInput, PaperInput } from "@/lib/pyq";
 
 export interface AttemptInput {
   questionId: string;
@@ -46,6 +49,12 @@ export interface Store {
   createConversation(userId: string, examId: string, title: string): Promise<Record<string, unknown>>;
   getConversation(userId: string, id: string): Promise<Record<string, unknown> | null>;
   appendMessage(userId: string, conversationId: string, message: Record<string, unknown>): Promise<Record<string, unknown> | null>;
+  createPaper(userId: string, paper: PaperInput): Promise<Record<string, unknown>>;
+  listPapers(): Promise<Array<Record<string, unknown>>>;
+  getPaper(id: string): Promise<Record<string, unknown> | null>;
+  ingestPaperQuestions(userId: string, paperId: string, items: DigitizedQuestionInput[]): Promise<{ inserted: number }>;
+  publishPaper(userId: string, id: string): Promise<Record<string, unknown> | null>;
+  adminOverview(): Promise<Record<string, unknown>>;
 }
 
 const demoAdapter: Store = {
@@ -104,6 +113,33 @@ const demoAdapter: Store = {
   createConversation: async (_userId, examId, title) => demoSaveConversation({ id: crypto.randomUUID(), examId, title, messages: [] }),
   getConversation: (_userId, id) => demoGetConversation(id),
   appendMessage: (_userId, id, message) => demoAppendMessage(id, message),
+  createPaper: async (_userId, paper) => demoSavePaper({ ...paper, id: crypto.randomUUID(), status: "unverified" }),
+  listPapers: demoListPapers,
+  getPaper: demoGetPaper,
+  ingestPaperQuestions: async (userId, paperId, items) => {
+    const paper = await demoGetPaper(paperId);
+    if (!paper) return { inserted: 0 };
+    for (const item of items) {
+      demoQuestions().push({
+        id: `pyq_${crypto.randomUUID()}`, examId: String(paper.examId), examVersionId: demoConfig().versionId,
+        subjectId: String(paper.subjectId ?? "unknown"), subjectName: String(paper.subjectId ?? "Unknown"),
+        chapterId: undefined, chapterName: item.stem ? "Unmapped chapter" : undefined,
+        topicId: undefined, topicName: undefined, type: "mcq", difficulty: "medium",
+        stem: item.stem, options: item.options, correctOptionIds: item.correctOptionIds,
+        explanation: item.explanation, sourceType: "official_pyq", verificationStatus: "digitized",
+        sourceUrl: item.sourceUrl, sourceLabel: `Official NTA paper ${item.year} / ${item.examSession}`,
+        year: item.year, questionNumber: item.questionNumber, dropped: item.disputeFlag ?? false,
+      } as Question);
+    }
+    paper.status = "key_checked";
+    return { inserted: items.length };
+  },
+  publishPaper: async (userId, id) => demoPublishPaper(id),
+  adminOverview: async () => ({
+    questions: demoQuestions().length,
+    papers: (await demoListPapers()).length,
+    results: 0, users: 1, generations: (await demoListGenerations()).length, audit: [],
+  }),
 };
 
 /** Single entry point: local demo adapter or Neon production adapter. */

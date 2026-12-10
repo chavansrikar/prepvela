@@ -52,6 +52,20 @@ export const questions = pgTable("questions", {
   verificationStatus: text("verification_status").notNull().default("source_linked"),
   sourceLabel: text("source_label"),
   sourceUrl: text("source_url"),
+  sourceSha256: text("source_sha256"),
+  answerKeyVersion: text("answer_key_version"),
+  examSession: text("exam_session"),
+  questionNumber: integer("question_number"),
+  setCode: text("set_code"),
+  shift: text("shift"),
+  language: text("language"),
+  ocrConfidence: numeric("ocr_confidence"),
+  transcriptionMethod: text("transcription_method"),
+  verifiedBy: uuid("verified_by").references(() => users.id),
+  verifiedAt: timestamp("verified_at", { withTimezone: true }),
+  disputeFlag: boolean("dispute_flag").notNull().default(false),
+  ambiguityNote: text("ambiguity_note"),
+  licenseNote: text("license_note"),
   year: integer("year"),
   dropped: boolean("dropped").notNull().default(false),
   visibility: text("visibility").notNull().default("published"),
@@ -129,6 +143,46 @@ export const dailyActivity = pgTable("daily_activity", {
   testsCompleted: integer("tests_completed").notNull().default(0),
   meaningfulActivity: boolean("meaningful_activity").notNull().default(false),
 }, (t) => [uniqueIndex("daily_activity_user_exam_date_idx").on(t.userId, t.examId, t.activityDate)]);
+
+export const previousYearPapers = pgTable("previous_year_papers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  examId: text("exam_id").notNull(),
+  year: integer("year").notNull(),
+  examSession: text("exam_session").notNull().default("main"),
+  paperCode: text("paper_code"),
+  sourceUrl: text("source_url").notNull(),
+  sourceSha256: text("source_sha256").notNull(),
+  subjectId: text("subject_id"),
+  totalQuestions: integer("total_questions").notNull().default(180),
+  status: text("status").notNull().default("unverified"),
+  submittedBy: uuid("submitted_by").references(() => users.id),
+  verifiedBy: uuid("verified_by").references(() => users.id),
+  retrievedAt: timestamp("retrieved_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const answerKeys = pgTable("answer_keys", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  paperId: uuid("paper_id").notNull().references(() => previousYearPapers.id, { onDelete: "cascade" }),
+  questionNumber: integer("question_number").notNull(),
+  answer: text("answer").notNull(),
+  keyStage: text("key_stage").notNull().default("provisional"),
+  sourceUrl: text("source_url").notNull(),
+  disputeFlag: boolean("dispute_flag").notNull().default(false),
+  ambiguityNote: text("ambiguity_note"),
+});
+
+export const contentApprovals = pgTable("content_approval", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  contentType: text("content_type").notNull(),
+  contentId: uuid("content_id").notNull(),
+  submittedBy: uuid("submitted_by").references(() => users.id),
+  status: text("status").notNull().default("pending"),
+  reviewerId: uuid("reviewer_id").references(() => users.id),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+  notes: text("notes"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 export const aiGenerations = pgTable("ai_generations", {
   id: uuid("id").primaryKey().defaultRandom(),

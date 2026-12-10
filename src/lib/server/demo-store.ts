@@ -50,6 +50,7 @@ interface State {
   generations: Array<Record<string, unknown>>;
   plans: Array<Record<string, unknown>>;
   conversations: Array<Record<string, unknown>>;
+  papers: Array<Record<string, unknown>>;
 }
 
 const emptyState = (): State => ({
@@ -61,6 +62,7 @@ const emptyState = (): State => ({
   generations: [],
   plans: [],
   conversations: [],
+  papers: [],
 });
 
 let memory: State | null = null;
@@ -266,6 +268,27 @@ export async function saveConversation(record: Record<string, unknown>) {
 export async function getConversation(id: string) {
   return (await read()).conversations.find((c) => c.id === id) ?? null;
 }
+export async function savePaper(record: Record<string, unknown>) {
+  const state = await read();
+  state.papers.push(record);
+  await write(state);
+  return record;
+}
+export async function getPaper(id: string) {
+  return (await read()).papers.find((p) => p.id === id) ?? null;
+}
+export async function listPapers() {
+  return (await read()).papers;
+}
+export async function publishPaper(id: string) {
+  const state = await read();
+  const paper = state.papers.find((p) => p.id === id);
+  if (!paper) return null;
+  paper.status = "published";
+  await write(state);
+  return paper;
+}
+
 export async function appendMessage(conversationId: string, message: Record<string, unknown>) {
   const state = await read();
   const convo = state.conversations.find((c) => c.id === conversationId);

@@ -1,10 +1,11 @@
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "./db";
 import {
-  aiConversations, aiGenerations, aiMessages, aiValidations, dailyActivity,
-  examResults, examSessions, questionAttempts, questions, studyPlans,
-  studentProfiles, studentResponses, users,
+  aiConversations, aiGenerations, aiMessages, aiValidations, answerKeys, auditLogs,
+  contentApprovals, dailyActivity, examResults, examSessions, previousYearPapers,
+  questionAttempts, questions, studyPlans, studentProfiles, studentResponses, users,
 } from "./schema";
+import type { DigitizedQuestionInput, PaperInput } from "@/lib/pyq";
 import { scoreSession } from "@/lib/scoring";
 import { ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
 import { localDate, mergeActivity, computeStreak, DEFAULT_THRESHOLDS } from "@/lib/streak";
@@ -406,5 +407,83 @@ export const neonStore = {
       contextRefs: (message.contextRefs ?? []) as Record<string, unknown>[],
     });
     return { ...convo, messages: [...convo.messages, message] };
+  },
+
+  // Phase 4/5 — verified PYQ ingestion and owner controls
+  async createPaper(userId: string, p: PaperInput) {
+    const [row] = await db().insert(previousYearPapers).values({
+      examId: p.examId, year: p.year, examSession: p.examSession,
+      paperCode: p.paperCode ?? null, sourceUrl: p.sourceUrl, sourceSha256: p.sourceSha256,
+      subjectId: p.subjectId ?? null, totalQuestions: p.totalQuestions,
+      status: "unverified", submittedBy: userId,
+    }).returning();
+    await db().insert(auditLogs).values({ actorId: userId, action: "paper.source_registered", entityType: "previous_year_papers", entityId: row.id });
+    return row;
+  },
+  async listPapers() {
+    return db().select().from(previousYearPapers).orderBy(desc(previousYearPapers.year)).limit(100);
+  },
+  async getPaper(id: string) {
+    const [row] = await db().select().from(previousYearPapers).where(eq(previousYearPapers.id, id)).limit(1);
+    if (!row) return null;
+    const keys = await db().select().from(answerKeys).where(eq(answerKeys.paperId, id));
+    return { ...row, answerKeys: keys };
+  },
+  async ingestPaperQuestions(userId: string, paperId: string, items: DigitizedQuestionInput[]) {
+    const [paper] = await db().select().from(previousYearPapers).where(eq(previousYearPapers.id, paperId)).limit(1);
+    if (!paper) return { inserted: 0 };
+    let inserted = 0;
+    for (const item of items) {
+      const [row] = await db().insert(questions).values({
+        examId: paper.examId, examVersionId: ACTIVE_EXAM_CONFIG.versionId,
+        subjectId: paper.subjectId ?? "unknown", subjectName: paper.subjectId ?? "Unknown",
+        chapterId: null, chapterName: null, topicId: null, topicName: null,
+        questionType: "mcq", difficulty: "medium", stem: item.stem,
+        options: item.options, correctOptionIds: item.correctOptionIds,
+        explanation: item.explanation, sourceType: "official_pyq",
+        verificationStatus: "digitized", sourceLabel: `Official NTA paper ${item.year} / ${item.examSession}`,
+        sourceUrl: item.sourceUrl, sourceSha256: item.sourceSha256,
+        answerKeyVersion: item.answerKeyVersion, examSession: item.examSession,
+        questionNumber: item.questionNumber, setCode: item.setCode ?? null,
+        shift: item.shift ?? null, language: item.language ?? null,
+        ocrConfidence: item.ocrConfidence !== undefined ? String(item.ocrConfidence) : null,
+        transcriptionMethod: item.transcriptionMethod, verifiedBy: userId,
+        disputeFlag: item.disputeFlag ?? false, ambiguityNote: item.ambiguityNote ?? null,
+        licenseNote: item.licenseNote, year: item.year, visibility: "draft",
+      }).onConflictDoNothing().returning();
+      if (!row) continue;
+      inserted += 1;
+      await db().insert(answerKeys).values({
+        paperId, questionNumber: item.questionNumber,
+        answer: item.correctOptionIds.join(","), keyStage: item.answerKeyVersion,
+        sourceUrl: item.sourceUrl, disputeFlag: item.disputeFlag ?? false,
+        ambiguityNote: item.ambiguityNote ?? null,
+      });
+    }
+    await db().update(previousYearPapers).set({ status: "key_checked" }).where(eq(previousYearPapers.id, paperId));
+    return { inserted };
+  },
+  async publishPaper(userId: string, id: string) {
+    const [paper] = await db().update(previousYearPapers).set({
+      status: "published", verifiedBy: userId,
+    }).where(eq(previousYearPapers.id, id)).returning();
+    if (!paper) return null;
+    await db().insert(contentApprovals).values({ contentType: "previous_year_paper", contentId: paper.id, submittedBy: userId, status: "approved", reviewerId: userId, reviewedAt: new Date() });
+    await db().update(questions).set({ visibility: "published", verificationStatus: "owner_approved" })
+      .where(and(eq(questions.sourceType, "official_pyq"), eq(questions.year, paper.year)));
+    await db().insert(auditLogs).values({ actorId: userId, action: "paper.published", entityType: "previous_year_papers", entityId: paper.id });
+    return paper;
+  },
+  async adminOverview() {
+    const [papers] = await db().select({ count: sql<number>`count(*)::int` }).from(previousYearPapers);
+    const [bank] = await db().select({ count: sql<number>`count(*)::int` }).from(questions);
+    const [results] = await db().select({ count: sql<number>`count(*)::int` }).from(examResults);
+    const [usersCount] = await db().select({ count: sql<number>`count(*)::int` }).from(users);
+    const [generations] = await db().select({ count: sql<number>`count(*)::int` }).from(aiGenerations);
+    const audit = await db().select().from(auditLogs).orderBy(desc(auditLogs.createdAt)).limit(25);
+    return {
+      papers: papers.count, questions: bank.count, results: results.count,
+      users: usersCount.count, generations: generations.count, audit,
+    };
   },
 };

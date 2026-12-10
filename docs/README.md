@@ -23,6 +23,7 @@
 | 14 | [Phase 2 report](14-phase2-report.md) | Implemented modules, test results, bugs fixed, limitations, next steps |
 | 15 | [Production readiness](15-production-readiness.md) | Neon pivot, deploy status, verification, remaining work |
 | 16 | [Phase 3 report](16-phase3-report.md) | AI generation pipeline, grounded mentor, planner, smoke tests |
+| 17 | [Phase 4/5 & UI](17-phase4-5-and-ui-report.md) | Verified PYQ ingestion, owner console, visual redesign |
 
 ## Implementation (Phase 2, in progress)
 

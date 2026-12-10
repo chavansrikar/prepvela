@@ -10,7 +10,8 @@ export type QuestionType =
   | "fill_blank";
 export type Difficulty = "easy" | "medium" | "hard";
 export type SourceType = "official_pyq" | "expert_authored" | "ai_generated";
-export type VerificationStatus = "unverified" | "source_linked" | "expert_reviewed" | "owner_approved";
+export type VerificationStatus =
+  | "unverified" | "digitized" | "key_checked" | "source_linked" | "expert_reviewed" | "owner_approved";
 export type AttemptSource =
   | "topic_practice"
   | "chapter_practice"
