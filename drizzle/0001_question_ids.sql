@@ -1,0 +1,1 @@
+ALTER TABLE "exam_sessions" ADD COLUMN "question_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

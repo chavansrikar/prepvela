@@ -1,0 +1,223 @@
+/**
+ * LOCAL DEMO ADAPTER — not for production.
+ * Provides a persistent, file-backed store so the full product journey can be
+ * exercised without Supabase credentials. Production uses Supabase + RLS.
+ * All content here is expert-authored sample content, never fabricated PYQs.
+ */
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { SAMPLE_QUESTIONS, ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
+import { scoreQuestion, scoreSession } from "@/lib/scoring";
+import { localDate, mergeActivity, computeStreak, isMeaningful } from "@/lib/streak";
+import type { ExamConfig, Question, ResponseAnswer, SessionScore, StudentProfile, AttemptSource } from "@/lib/types";
+
+const FILE = path.join(process.cwd(), ".data", "demo.json");
+const DEMO_USER = "00000000-0000-4000-8000-000000000099";
+const EXAM_ID = "00000000-0000-4000-8000-000000000001";
+const DEFAULT_THRESHOLDS = { minQuestions: 10, minStudySeconds: 1200, minTests: 0 };
+
+export interface DemoAttempt {
+  id: string;
+  questionId: string;
+  selected: string[];
+  correct: boolean;
+  timeSpentMs: number;
+  source: AttemptSource;
+  at: string;
+  subjectId: string;
+  subjectName: string;
+  chapterName?: string;
+  topicName?: string;
+  difficulty: string;
+}
+
+export interface DemoSession {
+  id: string;
+  questionIds: string[];
+  answers: Record<string, ResponseAnswer>;
+  startedAt: string;
+  endsAt: string;
+  status: "active" | "submitted";
+  examVersionId: string;
+}
+
+interface State {
+  profile: StudentProfile | null;
+  attempts: DemoAttempt[];
+  sessions: Record<string, DemoSession>;
+  results: Array<{ id: string; sessionId: string; at: string; score: SessionScore }>;
+  activity: Array<{ activityDate: string; questionsSolved: number; studySeconds: number; testsCompleted: number; meaningfulActivity: boolean }>;
+}
+
+const emptyState = (): State => ({
+  profile: null,
+  attempts: [],
+  sessions: {},
+  results: [],
+  activity: [],
+});
+
+let memory: State | null = null;
+
+async function read(): Promise<State> {
+  if (memory) return memory;
+  try {
+    memory = { ...emptyState(), ...JSON.parse(await fs.readFile(FILE, "utf8")) };
+  } catch {
+    memory = emptyState();
+  }
+  return memory!;
+}
+
+async function write(state: State) {
+  memory = state;
+  await fs.mkdir(path.dirname(FILE), { recursive: true });
+  await fs.writeFile(FILE, JSON.stringify(state, null, 2), "utf8");
+}
+
+export const demoConfig = (): ExamConfig => ACTIVE_EXAM_CONFIG;
+export const demoQuestions = (): Question[] => SAMPLE_QUESTIONS;
+
+export async function getProfile(): Promise<StudentProfile | null> {
+  return (await read()).profile;
+}
+
+export async function saveProfile(profile: StudentProfile): Promise<StudentProfile> {
+  const state = await read();
+  state.profile = profile;
+  await write(state);
+  return profile;
+}
+
+export async function recordAttempts(attempts: DemoAttempt[]): Promise<{ recorded: number }> {
+  const state = await read();
+  state.attempts.push(...attempts);
+  const tz = state.profile?.timeZone ?? "Asia/Kolkata";
+  const today = localDate(new Date().toISOString(), tz);
+  const existing = state.activity.find((a) => a.activityDate === today);
+  const merged = mergeActivity(existing, {
+    activityDate: today,
+    questionsSolved: attempts.length,
+    studySeconds: Math.round(attempts.reduce((s, a) => s + a.timeSpentMs, 0) / 1000),
+    testsCompleted: 0,
+  }, DEFAULT_THRESHOLDS);
+  state.activity = [...state.activity.filter((a) => a.activityDate !== today), merged].sort((a, b) =>
+    a.activityDate.localeCompare(b.activityDate),
+  );
+  await write(state);
+  return { recorded: attempts.length };
+}
+
+export async function startSession(questionIds: string[], durationMinutes: number): Promise<DemoSession> {
+  const state = await read();
+  const id = crypto.randomUUID();
+  const session: DemoSession = {
+    id,
+    questionIds,
+    answers: {},
+    startedAt: new Date().toISOString(),
+    endsAt: new Date(Date.now() + durationMinutes * 60_000).toISOString(),
+    status: "active",
+    examVersionId: demoConfig().versionId,
+  };
+  state.sessions[id] = session;
+  await write(state);
+  return session;
+}
+
+export async function getSession(id: string): Promise<DemoSession | null> {
+  return (await read()).sessions[id] ?? null;
+}
+
+export async function syncSession(id: string, answers: Record<string, ResponseAnswer>): Promise<DemoSession | null> {
+  const state = await read();
+  const session = state.sessions[id];
+  if (!session || session.status !== "active") return null;
+  session.answers = { ...session.answers, ...answers };
+  await write(state);
+  return session;
+}
+
+export async function submitSession(id: string): Promise<{ id: string; score: SessionScore } | null> {
+  const state = await read();
+  const session = state.sessions[id];
+  if (!session || session.status === "submitted") return null;
+  session.status = "submitted";
+  const questions = SAMPLE_QUESTIONS.filter((q) => session.questionIds.includes(q.id));
+  const answers = Object.values(session.answers);
+  const score = scoreSession(questions, answers, demoConfig());
+  const resultId = crypto.randomUUID();
+  state.results.push({ id: resultId, sessionId: id, at: new Date().toISOString(), score });
+  const tz = state.profile?.timeZone ?? "Asia/Kolkata";
+  const today = localDate(new Date().toISOString(), tz);
+  const existing = state.activity.find((a) => a.activityDate === today);
+  const merged = mergeActivity(existing, {
+    activityDate: today,
+    questionsSolved: 0,
+    studySeconds: score.timeSeconds,
+    testsCompleted: 1,
+  }, DEFAULT_THRESHOLDS);
+  state.activity = [...state.activity.filter((a) => a.activityDate !== today), merged];
+  state.attempts.push(
+    ...questions.map((q) => {
+      const a = session.answers[q.id];
+      const correct = scoreQuestion(q, a, demoConfig().markingScheme[q.type]).outcome === "correct";
+      return {
+        id: crypto.randomUUID(), questionId: q.id, selected: a?.selectedOptionIds ?? [], correct,
+        timeSpentMs: a?.timeSpentMs ?? 0, source: "full_mock" as AttemptSource, at: new Date().toISOString(),
+        subjectId: q.subjectId, subjectName: q.subjectName, chapterName: q.chapterName,
+        topicName: q.topicName, difficulty: q.difficulty,
+      };
+    }),
+  );
+  await write(state);
+  return { id: resultId, score };
+}
+
+export async function getResult(id: string) {
+  return (await read()).results.find((r) => r.id === id) ?? null;
+}
+
+export async function getStats() {
+  const state = await read();
+  const attempts = state.attempts;
+  const correct = attempts.filter((a) => a.correct).length;
+  const unique = new Set(attempts.map((a) => a.questionId)).size;
+  const bySubject = new Map<string, { total: number; correct: number }>();
+  for (const a of attempts) {
+    const b = bySubject.get(a.subjectName) ?? { total: 0, correct: 0 };
+    b.total += 1;
+    if (a.correct) b.correct += 1;
+    bySubject.set(a.subjectName, b);
+  }
+  const tz = state.profile?.timeZone ?? "Asia/Kolkata";
+  const streak = computeStreak(state.activity, localDate(new Date().toISOString(), tz));
+  return {
+    totalAttempts: attempts.length,
+    uniqueQuestions: unique,
+    correct,
+    incorrect: attempts.length - correct,
+    accuracy: attempts.length ? Math.round((correct / attempts.length) * 1000) / 10 : 0,
+    bySubject: [...bySubject.entries()].map(([label, v]) => ({
+      label, ...v, accuracy: v.total ? Math.round((v.correct / v.total) * 1000) / 10 : 0,
+    })),
+    testsCompleted: state.results.length,
+    averageScore: state.results.length
+      ? Math.round((state.results.reduce((s, r) => s + r.score.totalScore, 0) / state.results.length) * 10) / 10
+      : 0,
+    streak,
+    activity: state.activity,
+    results: state.results.map((r) => ({ id: r.id, at: r.at, totalScore: r.score.totalScore, maxScore: r.score.maxScore })),
+  };
+}
+
+export async function getMistakes() {
+  const state = await read();
+  const wrong = new Map<string, DemoAttempt>();
+  for (const a of state.attempts.filter((a) => !a.correct)) wrong.set(a.questionId, a);
+  return [...wrong.values()];
+}
+
+export async function isDemoMode() {
+  return process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
+}

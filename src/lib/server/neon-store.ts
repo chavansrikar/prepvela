@@ -1,0 +1,320 @@
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { db } from "./db";
+import {
+  dailyActivity, examResults, examSessions, questionAttempts, questions,
+  studentProfiles, studentResponses, users,
+} from "./schema";
+import { scoreSession } from "@/lib/scoring";
+import { ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
+import { localDate, mergeActivity, computeStreak, DEFAULT_THRESHOLDS } from "@/lib/streak";
+import type {
+  Difficulty, Question, QuestionOption, ResponseAnswer, SessionScore, SourceType,
+  StudentProfile, VerificationStatus,
+} from "@/lib/types";
+
+export interface AttemptInput {
+  questionId: string;
+  selected: string[];
+  correct: boolean;
+  timeSpentMs: number;
+  source: string;
+}
+
+export interface SessionInfo {
+  id: string;
+  questionIds: string[];
+  answers: Record<string, ResponseAnswer>;
+  startedAt: string;
+  endsAt: string;
+  status: "active" | "submitted";
+  examVersionId: string;
+}
+
+export interface StoredResult {
+  id: string;
+  sessionId: string;
+  at: string;
+  score: SessionScore;
+  review: Array<Record<string, unknown>>;
+  markingScheme: typeof ACTIVE_EXAM_CONFIG.markingScheme;
+}
+
+function toQuestion(row: typeof questions.$inferSelect): Question {
+  return {
+    id: row.id,
+    examId: row.examId,
+    examVersionId: row.examVersionId,
+    subjectId: row.subjectId,
+    subjectName: row.subjectName,
+    chapterId: row.chapterId ?? undefined,
+    chapterName: row.chapterName ?? undefined,
+    topicId: row.topicId ?? undefined,
+    topicName: row.topicName ?? undefined,
+    type: row.questionType as Question["type"],
+    difficulty: row.difficulty as Difficulty,
+    stem: row.stem,
+    options: row.options as QuestionOption[],
+    correctOptionIds: row.correctOptionIds as string[],
+    answerText: row.answerText ?? undefined,
+    explanation: row.explanation,
+    sourceType: row.sourceType as SourceType,
+    verificationStatus: row.verificationStatus as VerificationStatus,
+    sourceUrl: row.sourceUrl ?? undefined,
+    sourceLabel: row.sourceLabel ?? undefined,
+    year: row.year ?? undefined,
+    dropped: row.dropped,
+  };
+}
+
+async function getQuestionsByIds(ids: string[]): Promise<Question[]> {
+  if (ids.length === 0) return [];
+  const rows = await db().select().from(questions).where(inArray(questions.id, ids));
+  return rows.map(toQuestion);
+}
+
+async function bumpActivity(userId: string, patch: { date: string; questions?: number; seconds?: number; tests?: number }, thresholds = DEFAULT_THRESHOLDS) {
+  const existing = await db().select().from(dailyActivity).where(
+    and(eq(dailyActivity.userId, userId), eq(dailyActivity.activityDate, patch.date)),
+  ).limit(1);
+  const merged = mergeActivity(existing[0] ? {
+    activityDate: String(existing[0].activityDate),
+    questionsSolved: existing[0].questionsSolved,
+    studySeconds: existing[0].studySeconds,
+    testsCompleted: existing[0].testsCompleted,
+    meaningfulActivity: existing[0].meaningfulActivity,
+  } : undefined, {
+    activityDate: patch.date,
+    questionsSolved: patch.questions ?? 0,
+    studySeconds: patch.seconds ?? 0,
+    testsCompleted: patch.tests ?? 0,
+  }, thresholds);
+  await db().insert(dailyActivity).values({
+    userId, examId: ACTIVE_EXAM_CONFIG.examId, activityDate: patch.date,
+    questionsSolved: merged.questionsSolved, studySeconds: merged.studySeconds,
+    testsCompleted: merged.testsCompleted, meaningfulActivity: merged.meaningfulActivity,
+  }).onConflictDoUpdate({
+    target: [dailyActivity.userId, dailyActivity.examId, dailyActivity.activityDate],
+    set: {
+      questionsSolved: merged.questionsSolved, studySeconds: merged.studySeconds,
+      testsCompleted: merged.testsCompleted, meaningfulActivity: merged.meaningfulActivity,
+    },
+  });
+}
+
+export const neonStore = {
+  async getQuestions(f: { subject?: string; chapter?: string; topic?: string; source?: string; limit: number; cursor: number }): Promise<Question[]> {
+    const conditions = [eq(questions.visibility, "published")];
+    if (f.subject) conditions.push(eq(questions.subjectId, f.subject));
+    if (f.chapter) conditions.push(eq(questions.chapterId, f.chapter));
+    if (f.topic) conditions.push(eq(questions.topicId, f.topic));
+    if (f.source) conditions.push(eq(questions.sourceType, f.source));
+    const rows = await db().select().from(questions).where(and(...conditions)).limit(f.limit).offset(f.cursor);
+    return rows.map(toQuestion);
+  },
+
+  async getQuestionIds(): Promise<string[]> {
+    const rows = await db().select({ id: questions.id }).from(questions)
+      .where(eq(questions.visibility, "published")).limit(200);
+    return rows.map((r) => r.id);
+  },
+
+  async getProfile(userId: string): Promise<StudentProfile | null> {
+    const [user] = await db().select().from(users).where(eq(users.id, userId)).limit(1);
+    const [profile] = await db().select().from(studentProfiles).where(eq(studentProfiles.userId, userId)).limit(1);
+    if (!user || !profile) return null;
+    return {
+      id: profile.id, userId, studentId: profile.studentId,
+      fullName: user.fullName ?? "", email: user.email,
+      preferredLanguage: user.preferredLanguage, country: user.country,
+      state: user.state ?? undefined, timeZone: user.timeZone,
+      currentLevel: profile.currentLevel ?? undefined, classYear: profile.classYear ?? undefined,
+      stream: profile.stream ?? undefined, preparationMode: profile.preparationMode ?? undefined,
+      dailyQuestionTarget: profile.dailyQuestionTarget, dailyStudyMinutes: profile.dailyStudyMinutes,
+      targetExamId: profile.targetExamId, targetYear: profile.targetYear,
+    };
+  },
+
+  async saveProfile(userId: string, p: StudentProfile): Promise<StudentProfile> {
+    await db().update(users).set({
+      fullName: p.fullName, preferredLanguage: p.preferredLanguage, country: p.country,
+      state: p.state ?? null, timeZone: p.timeZone,
+    }).where(eq(users.id, userId));
+    const values = {
+      userId, studentId: p.studentId || `PV-${Date.now().toString(36).toUpperCase()}`,
+      currentLevel: p.currentLevel ?? null, classYear: p.classYear ?? null,
+      stream: p.stream ?? null, preparationMode: p.preparationMode ?? null,
+      targetExamId: p.targetExamId, targetYear: p.targetYear,
+      dailyQuestionTarget: p.dailyQuestionTarget, dailyStudyMinutes: p.dailyStudyMinutes,
+    };
+    await db().insert(studentProfiles).values(values).onConflictDoUpdate({
+      target: studentProfiles.userId,
+      set: {
+        currentLevel: values.currentLevel, classYear: values.classYear,
+        stream: values.stream, preparationMode: values.preparationMode,
+        targetExamId: values.targetExamId, targetYear: values.targetYear,
+        dailyQuestionTarget: values.dailyQuestionTarget, dailyStudyMinutes: values.dailyStudyMinutes,
+      },
+    });
+    return p;
+  },
+
+  async recordAttempts(userId: string, attempts: AttemptInput[]) {
+    if (attempts.length) {
+      const known = await getQuestionsByIds(attempts.map((a) => a.questionId));
+      await db().insert(questionAttempts).values(attempts.map((a) => {
+        const q = known.find((item) => item.id === a.questionId);
+        return {
+          userId, examId: ACTIVE_EXAM_CONFIG.examId, questionId: a.questionId,
+          selected: a.selected, correct: a.correct, timeSpentMs: a.timeSpentMs,
+          source: a.source, at: new Date(), subjectId: q?.subjectId ?? "unknown",
+          subjectName: q?.subjectName ?? "Unknown", chapterName: q?.chapterName ?? null,
+          topicName: q?.topicName ?? null, difficulty: q?.difficulty ?? "medium",
+        };
+      }));
+    }
+    const tz = (await this.getProfile(userId))?.timeZone ?? "Asia/Kolkata";
+    await bumpActivity(userId, {
+      date: localDate(new Date().toISOString(), tz),
+      questions: attempts.length,
+      seconds: Math.round(attempts.reduce((s, a) => s + a.timeSpentMs, 0) / 1000),
+    });
+    return { recorded: attempts.length };
+  },
+
+  async startSession(userId: string, questionIds: string[], durationMinutes: number): Promise<SessionInfo> {
+    const [row] = await db().insert(examSessions).values({
+      userId, testId: "neet-full-mock", examId: ACTIVE_EXAM_CONFIG.examId,
+      endsAt: new Date(Date.now() + durationMinutes * 60_000), questionIds,
+    }).returning();
+    return {
+      id: row.id, questionIds, answers: {}, startedAt: row.startedAt.toISOString(),
+      endsAt: row.endsAt.toISOString(), status: "active", examVersionId: ACTIVE_EXAM_CONFIG.versionId,
+    };
+  },
+
+  async getSession(userId: string, id: string): Promise<SessionInfo | null> {
+    const [row] = await db().select().from(examSessions).where(and(eq(examSessions.id, id), eq(examSessions.userId, userId))).limit(1);
+    if (!row) return null;
+    const responses = await db().select().from(studentResponses).where(eq(studentResponses.sessionId, id));
+    const answers: Record<string, ResponseAnswer> = {};
+    for (const r of responses) {
+      answers[r.questionId] = {
+        questionId: r.questionId, selectedOptionIds: r.selectedAnswer as string[],
+        timeSpentMs: r.timeSpentMs, visited: r.visited, markedForReview: r.markedForReview,
+      };
+    }
+    return {
+      id: row.id, questionIds: row.questionIds as string[], answers,
+      startedAt: row.startedAt.toISOString(), endsAt: row.endsAt.toISOString(),
+      status: row.status as "active" | "submitted", examVersionId: ACTIVE_EXAM_CONFIG.versionId,
+    };
+  },
+
+  async syncSession(userId: string, id: string, answers: Record<string, ResponseAnswer>): Promise<SessionInfo | null> {
+    const session = await this.getSession(userId, id);
+    if (!session || session.status !== "active") return null;
+    for (const [questionId, a] of Object.entries(answers)) {
+      await db().insert(studentResponses).values({
+        sessionId: id, questionId, selectedAnswer: a.selectedOptionIds,
+        timeSpentMs: a.timeSpentMs, visited: a.visited, markedForReview: a.markedForReview,
+        syncVersion: Date.now(), updatedAt: new Date(),
+      }).onConflictDoUpdate({
+        target: [studentResponses.sessionId, studentResponses.questionId],
+        set: {
+          selectedAnswer: a.selectedOptionIds, timeSpentMs: a.timeSpentMs,
+          visited: a.visited, markedForReview: a.markedForReview, syncVersion: Date.now(), updatedAt: new Date(),
+        },
+      });
+    }
+    await db().update(examSessions).set({ syncVersion: Date.now() }).where(eq(examSessions.id, id));
+    return { ...session, answers: { ...session.answers, ...answers } };
+  },
+
+  async submitSession(userId: string, id: string): Promise<StoredResult | null> {
+    const session = await this.getSession(userId, id);
+    if (!session || session.status === "submitted") return null;
+    const questionsForSession = await getQuestionsByIds(session.questionIds);
+    const score = scoreSession(questionsForSession, Object.values(session.answers), ACTIVE_EXAM_CONFIG);
+    const [result] = await db().insert(examResults).values({
+      sessionId: id, userId, examId: ACTIVE_EXAM_CONFIG.examId,
+      totalScore: String(score.totalScore), maxScore: String(score.maxScore), accuracy: String(score.accuracy),
+      correct: score.correct, incorrect: score.incorrect, unanswered: score.unanswered,
+      positiveMarks: String(score.positiveMarks), negativeMarks: String(score.negativeMarks),
+      timeSeconds: score.timeSeconds, breakdown: score as unknown as Record<string, unknown>,
+    }).onConflictDoNothing().returning();
+    if (!result) return null;
+    await db().update(examSessions).set({ status: "submitted", submittedAt: new Date() }).where(eq(examSessions.id, id));
+    const tz = (await this.getProfile(userId))?.timeZone ?? "Asia/Kolkata";
+    await bumpActivity(userId, { date: localDate(new Date().toISOString(), tz), seconds: score.timeSeconds, tests: 1 });
+    if (questionsForSession.length) {
+      await db().insert(questionAttempts).values(questionsForSession.map((q) => {
+        const a = session.answers[q.id];
+        return {
+          userId, examId: ACTIVE_EXAM_CONFIG.examId, questionId: q.id,
+          selected: a?.selectedOptionIds ?? [], correct: score.perQuestion.find((p) => p.questionId === q.id)?.outcome === "correct",
+          timeSpentMs: a?.timeSpentMs ?? 0, source: "full_mock", at: new Date(),
+          subjectId: q.subjectId, subjectName: q.subjectName,
+          chapterName: q.chapterName ?? null, topicName: q.topicName ?? null, difficulty: q.difficulty,
+        };
+      }));
+    }
+    return this.getResult(userId, result.id);
+  },
+
+  async getResult(userId: string, id: string): Promise<StoredResult | null> {
+    const [row] = await db().select().from(examResults).where(and(eq(examResults.id, id), eq(examResults.userId, userId))).limit(1);
+    if (!row) return null;
+    const breakdown = row.breakdown as unknown as SessionScore;
+    const ids = (breakdown.perQuestion ?? []).map((p) => p.questionId);
+    const qs = await getQuestionsByIds(ids);
+    const review = (breakdown.perQuestion ?? []).map((p) => {
+      const q = qs.find((item) => item.id === p.questionId);
+      return { ...p, stem: q?.stem, explanation: q?.explanation, subject: q?.subjectName, sourceType: q?.sourceType };
+    });
+    return {
+      id: row.id, sessionId: row.sessionId, at: row.calculatedAt.toISOString(),
+      score: breakdown, review, markingScheme: ACTIVE_EXAM_CONFIG.markingScheme,
+    };
+  },
+
+  async getStats(userId: string) {
+    const attempts = await db().select().from(questionAttempts).where(eq(questionAttempts.userId, userId));
+    const results = await db().select().from(examResults).where(eq(examResults.userId, userId)).orderBy(desc(examResults.calculatedAt));
+    const activityRows = await db().select().from(dailyActivity).where(eq(dailyActivity.userId, userId));
+    const tz = (await this.getProfile(userId))?.timeZone ?? "Asia/Kolkata";
+    const correct = attempts.filter((a) => a.correct).length;
+    const bySubject = new Map<string, { total: number; correct: number }>();
+    for (const a of attempts) {
+      const b = bySubject.get(a.subjectName ?? "Unknown") ?? { total: 0, correct: 0 };
+      b.total += 1; if (a.correct) b.correct += 1;
+      bySubject.set(a.subjectName ?? "Unknown", b);
+    }
+    const activity = activityRows.map((a) => ({
+      activityDate: String(a.activityDate), questionsSolved: a.questionsSolved,
+      studySeconds: a.studySeconds, testsCompleted: a.testsCompleted, meaningfulActivity: a.meaningfulActivity,
+    }));
+    return {
+      totalAttempts: attempts.length, uniqueQuestions: new Set(attempts.map((a) => a.questionId)).size,
+      correct, incorrect: attempts.length - correct,
+      accuracy: attempts.length ? Math.round((correct / attempts.length) * 1000) / 10 : 0,
+      bySubject: [...bySubject.entries()].map(([label, v]) => ({ label, ...v, accuracy: v.total ? Math.round((v.correct / v.total) * 1000) / 10 : 0 })),
+      testsCompleted: results.length,
+      averageScore: results.length ? Math.round((results.reduce((s, r) => s + Number(r.totalScore), 0) / results.length) * 10) / 10 : 0,
+      streak: computeStreak(activity, localDate(new Date().toISOString(), tz)),
+      activity,
+      results: results.map((r) => ({ id: r.id, at: r.calculatedAt.toISOString(), totalScore: Number(r.totalScore), maxScore: Number(r.maxScore) })),
+    };
+  },
+
+  async getMistakes(userId: string) {
+    const rows = await db().select().from(questionAttempts).where(
+      and(eq(questionAttempts.userId, userId), eq(questionAttempts.correct, false)),
+    ).orderBy(desc(questionAttempts.at));
+    const seen = new Set<string>();
+    return rows.filter((r) => !seen.has(r.questionId) && seen.add(r.questionId)).map((r) => ({
+      id: r.id, questionId: r.questionId, subjectName: r.subjectName ?? "Unknown",
+      chapterName: r.chapterName ?? undefined, topicName: r.topicName ?? undefined,
+      difficulty: r.difficulty ?? "medium", at: r.at.toISOString(),
+    }));
+  },
+};

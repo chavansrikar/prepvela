@@ -1,0 +1,474 @@
+{
+  "profile": null,
+  "attempts": [
+    {
+      "id": "5a56a261-fd2a-4fa0-b3a2-fe23583c8728",
+      "questionId": "q_sample_phy_001",
+      "selected": [
+        "c"
+      ],
+      "correct": true,
+      "timeSpentMs": 2000,
+      "source": "full_mock",
+      "at": "2026-12-10T17:54:50.599Z",
+      "subjectId": "phy",
+      "subjectName": "Physics",
+      "chapterName": "Laws of Motion",
+      "topicName": "Friction",
+      "difficulty": "medium"
+    },
+    {
+      "id": "f3a78d30-aa0a-457a-91e3-04cc16a869ea",
+      "questionId": "q_sample_phy_002",
+      "selected": [
+        "a"
+      ],
+      "correct": true,
+      "timeSpentMs": 2000,
+      "source": "full_mock",
+      "at": "2026-12-10T17:54:50.599Z",
+      "subjectId": "phy",
+      "subjectName": "Physics",
+      "chapterName": "Kinematics",
+      "topicName": "Projectile motion",
+      "difficulty": "easy"
+    },
+    {
+      "id": "8f939f70-4249-4701-8ef0-09be595c4515",
+      "questionId": "q_sample_chem_001",
+      "selected": [
+        "b"
+      ],
+      "correct": true,
+      "timeSpentMs": 2000,
+      "source": "full_mock",
+      "at": "2026-12-10T17:54:50.599Z",
+      "subjectId": "chem",
+      "subjectName": "Chemistry",
+      "chapterName": "Chemical Bonding and Molecular Structure",
+      "topicName": "Hybridisation",
+      "difficulty": "medium"
+    },
+    {
+      "id": "1b67c0e0-268c-4e1e-a4af-62fe26094ac3",
+      "questionId": "q_sample_bot_001",
+      "selected": [
+        "c"
+      ],
+      "correct": true,
+      "timeSpentMs": 2000,
+      "source": "full_mock",
+      "at": "2026-12-10T17:54:50.599Z",
+      "subjectId": "bot",
+      "subjectName": "Botany",
+      "chapterName": "Cell Structure and Function",
+      "topicName": "Cell organelles",
+      "difficulty": "easy"
+    },
+    {
+      "id": "774ace14-21df-4d2c-a010-166a3dde7287",
+      "questionId": "q_sample_zoo_001",
+      "selected": [
+        "b"
+      ],
+      "correct": true,
+      "timeSpentMs": 2000,
+      "source": "full_mock",
+      "at": "2026-12-10T17:54:50.599Z",
+      "subjectId": "zoo",
+      "subjectName": "Zoology",
+      "chapterName": "Human Physiology",
+      "topicName": "Digestion and absorption",
+      "difficulty": "medium"
+    },
+    {
+      "id": "233ff5fd-9a47-42e4-b20d-072357b5da89",
+      "questionId": "q_sample_phy_003",
+      "selected": [
+        "10"
+      ],
+      "correct": true,
+      "timeSpentMs": 2000,
+      "source": "full_mock",
+      "at": "2026-12-10T17:54:50.599Z",
+      "subjectId": "phy",
+      "subjectName": "Physics",
+      "chapterName": "Current Electricity",
+      "topicName": "Ohm's law",
+      "difficulty": "easy"
+    }
+  ],
+  "sessions": {
+    "2aee8faf-8b6c-4288-b5c8-29d7da13e3fc": {
+      "id": "2aee8faf-8b6c-4288-b5c8-29d7da13e3fc",
+      "questionIds": [
+        "q_sample_phy_001",
+        "q_sample_phy_002",
+        "q_sample_chem_001",
+        "q_sample_bot_001",
+        "q_sample_zoo_001",
+        "q_sample_phy_003"
+      ],
+      "answers": {
+        "q_sample_phy_001": {
+          "selectedOptionIds": [
+            "c"
+          ],
+          "timeSpentMs": 2000,
+          "visited": true,
+          "markedForReview": false,
+          "questionId": "q_sample_phy_001"
+        },
+        "q_sample_phy_002": {
+          "selectedOptionIds": [
+            "a"
+          ],
+          "timeSpentMs": 2000,
+          "visited": true,
+          "markedForReview": false,
+          "questionId": "q_sample_phy_002"
+        },
+        "q_sample_chem_001": {
+          "selectedOptionIds": [
+            "b"
+          ],
+          "timeSpentMs": 2000,
+          "visited": true,
+          "markedForReview": false,
+          "questionId": "q_sample_chem_001"
+        },
+        "q_sample_bot_001": {
+          "selectedOptionIds": [
+            "c"
+          ],
+          "timeSpentMs": 2000,
+          "visited": true,
+          "markedForReview": false,
+          "questionId": "q_sample_bot_001"
+        },
+        "q_sample_zoo_001": {
+          "selectedOptionIds": [
+            "b"
+          ],
+          "timeSpentMs": 2000,
+          "visited": true,
+          "markedForReview": false,
+          "questionId": "q_sample_zoo_001"
+        },
+        "q_sample_phy_003": {
+          "selectedOptionIds": [
+            "10"
+          ],
+          "timeSpentMs": 2000,
+          "visited": true,
+          "markedForReview": false,
+          "questionId": "q_sample_phy_003"
+        }
+      },
+      "startedAt": "2026-12-10T17:54:49.176Z",
+      "endsAt": "2026-12-10T20:54:49.176Z",
+      "status": "submitted",
+      "examVersionId": "neet_ug_2026_notified"
+    }
+  },
+  "results": [
+    {
+      "id": "2092d26a-0c1e-48d4-a0d0-c16b2545b06c",
+      "sessionId": "2aee8faf-8b6c-4288-b5c8-29d7da13e3fc",
+      "at": "2026-12-10T17:54:50.599Z",
+      "score": {
+        "totalScore": 24,
+        "maxScore": 24,
+        "accuracy": 100,
+        "correct": 6,
+        "incorrect": 0,
+        "unanswered": 0,
+        "dropped": 0,
+        "positiveMarks": 24,
+        "negativeMarks": 0,
+        "timeSeconds": 12,
+        "perQuestion": [
+          {
+            "questionId": "q_sample_phy_001",
+            "outcome": "correct",
+            "awarded": 4,
+            "positive": 4,
+            "negative": 0,
+            "correctOptionIds": [
+              "c"
+            ],
+            "selectedOptionIds": [
+              "c"
+            ],
+            "timeSpentMs": 2000
+          },
+          {
+            "questionId": "q_sample_phy_002",
+            "outcome": "correct",
+            "awarded": 4,
+            "positive": 4,
+            "negative": 0,
+            "correctOptionIds": [
+              "a"
+            ],
+            "selectedOptionIds": [
+              "a"
+            ],
+            "timeSpentMs": 2000
+          },
+          {
+            "questionId": "q_sample_chem_001",
+            "outcome": "correct",
+            "awarded": 4,
+            "positive": 4,
+            "negative": 0,
+            "correctOptionIds": [
+              "b"
+            ],
+            "selectedOptionIds": [
+              "b"
+            ],
+            "timeSpentMs": 2000
+          },
+          {
+            "questionId": "q_sample_bot_001",
+            "outcome": "correct",
+            "awarded": 4,
+            "positive": 4,
+            "negative": 0,
+            "correctOptionIds": [
+              "c"
+            ],
+            "selectedOptionIds": [
+              "c"
+            ],
+            "timeSpentMs": 2000
+          },
+          {
+            "questionId": "q_sample_zoo_001",
+            "outcome": "correct",
+            "awarded": 4,
+            "positive": 4,
+            "negative": 0,
+            "correctOptionIds": [
+              "b"
+            ],
+            "selectedOptionIds": [
+              "b"
+            ],
+            "timeSpentMs": 2000
+          },
+          {
+            "questionId": "q_sample_phy_003",
+            "outcome": "correct",
+            "awarded": 4,
+            "positive": 4,
+            "negative": 0,
+            "correctOptionIds": [],
+            "selectedOptionIds": [
+              "10"
+            ],
+            "timeSpentMs": 2000
+          }
+        ],
+        "bySubject": [
+          {
+            "key": "phy",
+            "label": "Physics",
+            "attempted": 3,
+            "correct": 3,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 12,
+            "maxScore": 12
+          },
+          {
+            "key": "bot",
+            "label": "Botany",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "chem",
+            "label": "Chemistry",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "zoo",
+            "label": "Zoology",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          }
+        ],
+        "byChapter": [
+          {
+            "key": "bio_u3",
+            "label": "Cell Structure and Function",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "chem_u3",
+            "label": "Chemical Bonding and Molecular Structure",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "phy_u12",
+            "label": "Current Electricity",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "bio_u5",
+            "label": "Human Physiology",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "phy_u2",
+            "label": "Kinematics",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "phy_u3",
+            "label": "Laws of Motion",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          }
+        ],
+        "byTopic": [
+          {
+            "key": "bio_u3_organelles",
+            "label": "Cell organelles",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "bio_u5_digestion",
+            "label": "Digestion and absorption",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "phy_u3_friction",
+            "label": "Friction",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "chem_u3_hybrid",
+            "label": "Hybridisation",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "phy_u12_ohm",
+            "label": "Ohm's law",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "key": "phy_u2_projectile",
+            "label": "Projectile motion",
+            "attempted": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 4,
+            "maxScore": 4
+          }
+        ],
+        "byDifficulty": [
+          {
+            "key": "easy",
+            "label": "easy",
+            "attempted": 3,
+            "correct": 3,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 12,
+            "maxScore": 12
+          },
+          {
+            "key": "medium",
+            "label": "medium",
+            "attempted": 3,
+            "correct": 3,
+            "incorrect": 0,
+            "accuracy": 100,
+            "score": 12,
+            "maxScore": 12
+          }
+        ]
+      }
+    }
+  ],
+  "activity": [
+    {
+      "activityDate": "2026-12-10",
+      "questionsSolved": 0,
+      "studySeconds": 12,
+      "testsCompleted": 1,
+      "meaningfulActivity": false
+    }
+  ]
+}
