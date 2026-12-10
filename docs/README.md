@@ -24,6 +24,7 @@
 | 15 | [Production readiness](15-production-readiness.md) | Neon pivot, deploy status, verification, remaining work |
 | 16 | [Phase 3 report](16-phase3-report.md) | AI generation pipeline, grounded mentor, planner, smoke tests |
 | 17 | [Phase 4/5 & UI](17-phase4-5-and-ui-report.md) | Verified PYQ ingestion, owner console, visual redesign |
+| 18 | [Test report](18-test-report.md) | 34 unit tests, smoke suite, security checks, untested gaps |
 
 ## Implementation (Phase 2, in progress)
 
