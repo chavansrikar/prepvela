@@ -72,7 +72,7 @@ const demoAdapter: Store = {
     (!f.source || q.sourceType === f.source),
   ).slice(f.cursor, f.cursor + f.limit),
   getQuestionsForUnit: async (unitId) => demoQuestions().filter((q) => q.chapterId === unitId).slice(0, 20),
-  getQuestionIds: async () => demoQuestions().map((q) => q.id),
+  getQuestionIds: async () => demoQuestions().slice(0, 180).map((q) => q.id),
   getProfile: () => demoGetProfile(),
   saveProfile: (_userId, profile) => demoSaveProfile(profile),
   recordAttempts: (_userId, attempts) => demoRecordAttempts(attempts.map((a) => ({

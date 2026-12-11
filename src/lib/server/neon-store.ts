@@ -121,7 +121,7 @@ export const neonStore = {
 
   async getQuestionIds(): Promise<string[]> {
     const rows = await db().select({ id: questions.id }).from(questions)
-      .where(eq(questions.visibility, "published")).limit(200);
+      .where(eq(questions.visibility, "published")).limit(180);
     return rows.map((r) => r.id);
   },
 

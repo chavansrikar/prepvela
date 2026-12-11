@@ -49,7 +49,14 @@ export default function Mock() {
       }
       if (!alive) return;
       setSession(s);
-      const all = await api<Question[]>("/api/questions?limit=100");
+      const all: Question[] = [];
+      let cursor = 0;
+      while (true) {
+        const page = await api<Question[]>(`/api/questions?limit=100&cursor=${cursor}`);
+        all.push(...page);
+        cursor += page.length;
+        if (page.length < 100) break;
+      }
       const ordered = s.questionIds.map((id) => all.find((q) => q.id === id)).filter(Boolean) as Question[];
       setQuestions(ordered);
       const d = await db();
