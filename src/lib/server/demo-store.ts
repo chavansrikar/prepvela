@@ -8,6 +8,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { SAMPLE_QUESTIONS, ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
 import { PRACTICE_BANK } from "@/lib/seed/practice-bank";
+import { EXPANDED_BANK } from "@/lib/seed/expanded-bank";
 import { scoreQuestion, scoreSession } from "@/lib/scoring";
 import { localDate, mergeActivity, computeStreak, isMeaningful } from "@/lib/streak";
 import type { ExamConfig, Question, ResponseAnswer, SessionScore, StudentProfile, AttemptSource } from "@/lib/types";
@@ -85,7 +86,7 @@ async function write(state: State) {
 }
 
 export const demoConfig = (): ExamConfig => ACTIVE_EXAM_CONFIG;
-const localBank: Question[] = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK];
+const localBank: Question[] = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK];
 export const demoQuestions = (): Question[] => localBank;
 
 export async function getProfile(): Promise<StudentProfile | null> {

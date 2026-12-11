@@ -16,13 +16,13 @@ Research re-confirmed against NTA's live CMS API on 11 Dec 2026:
 |---|---|
 | Live past-paper catalogue (`/papers`, `/api/papers/catalog`) | All 56 official PDFs, cached daily from NTA's public API, grouped by year with set/language/shift and direct official links. Learners can open every paper NTA publishes today |
 | Verified bulk import (`POST /api/admin/questions/import`, owner-only) | Up to 500 digitised questions per call; each must pass the provenance checks (official domain, SHA-256, human double-entry/OCR ≥0.95, named verifier, final/provisional key, licence note); duplicates skipped; audit logged. This is the fast path to thousands of real PYQs once sources are supplied |
-| Expanded labelled practice bank | 30 expert-authored questions across Physics, Chemistry, Botany and Zoology, each mapped to a real NMC/NTA 2026 syllabus unit, all labelled "not a PYQ" |
+| Expanded labelled practice bank | **190 expert-authored questions** across Physics, Chemistry, Botany and Zoology, covering **all 50 notified syllabus units**, each labelled "not a PYQ" |
 | Generator/RAG breadth | Offline templates and mentor retrieval now draw on the expanded bank |
 
 ## 3. Verification
 
-- `npm run typecheck` ✅ · `npm test` **38/38** ✅ (new content-bank suite: subject coverage, syllabus mapping, provenance labelling, validation) · `npm run build` ✅.
-- Live smoke: `/papers` → 200; catalog → 56 papers, years `[2026, 2025]`; bank → 30 authored questions; bulk import of 1 human-verified item → inserted, bank → 31 with 1 `official_pyq`.
+- `npm run typecheck` ✅ · `npm test` **40/40** ✅ (content-bank suite: ≥150 questions, subject coverage, all 50 units, provenance labelling, validation, no duplicates) · `npm run build` ✅.
+- Live smoke: `/papers` → 200; catalog → 56 papers, years `[2026, 2025]`; paginated bank API → **190 questions across all 50 units**, 100% `expert_authored`; bulk import of a human-verified item → inserted as `official_pyq`.
 
 ## 4. Honest limits
 

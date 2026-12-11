@@ -1,6 +1,6 @@
 # 18 — Consolidated Test Report
 
-## Unit tests (`npm test`) — 38/38 pass
+## Unit tests (`npm test`) — 40/40 pass
 
 | Suite | Coverage |
 |---|---|
@@ -8,7 +8,7 @@
 | `streak.test.ts` | Timezone-aware dates, meaningful-activity thresholds, merge logic, consecutive days, one grace day, two-day reset, ignoring non-meaningful days |
 | `validation.test.ts` | 9-stage pipeline, option/answer failures, duplicate stems, human-review flags, AI publish gate |
 | `phase3-4.test.ts` | Official-domain allowlist, paper SHA/domain checks, OCR/verifier/key-stage rules, planner ordering, grounded mentor refusal, AI validation |
-| `content-bank.test.ts` | Subject coverage, syllabus-unit mapping, "not a PYQ" labelling, validation of all 30 authored questions |
+| `content-bank.test.ts` | ≥150 questions, subject coverage, all 50 syllabus units, "not a PYQ" labelling, validation of all 190 authored questions, no duplicates |
 
 ## Smoke test (`npm run test:smoke`)
 

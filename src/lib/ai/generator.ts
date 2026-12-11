@@ -1,5 +1,6 @@
 import { SAMPLE_QUESTIONS, ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
 import { PRACTICE_BANK } from "@/lib/seed/practice-bank";
+import { EXPANDED_BANK } from "@/lib/seed/expanded-bank";
 import { complete, aiConfigured } from "./provider";
 import type { Difficulty, Question, QuestionType } from "@/lib/types";
 
@@ -34,7 +35,7 @@ Never claim the question is an official previous-year paper. Do not invent citat
 
 export async function generateQuestions(req: GenerationRequest): Promise<GenerationOutcome> {
   if (!aiConfigured()) {
-    const bank = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK];
+    const bank = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK];
     const templates = bank.filter((q) =>
       (!req.subjectId || q.subjectId === req.subjectId) &&
       (!req.chapterId || q.chapterId === req.chapterId) &&
