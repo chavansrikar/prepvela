@@ -8,13 +8,14 @@ import { neon } from "@neondatabase/serverless";
 import { SAMPLE_QUESTIONS } from "../src/lib/seed/exams.ts";
 import { PRACTICE_BANK } from "../src/lib/seed/practice-bank.ts";
 import { EXPANDED_BANK } from "../src/lib/seed/expanded-bank.ts";
+import { VARIED_BANK } from "../src/lib/seed/varied-bank.ts";
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is required");
 const sql = neon(url);
 
 let inserted = 0;
-for (const q of [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK]) {
+for (const q of [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK, ...VARIED_BANK]) {
   const rows = await sql`
     insert into questions (
       exam_id, exam_version_id, subject_id, subject_name, chapter_id, chapter_name,

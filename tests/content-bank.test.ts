@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { PRACTICE_BANK } from "@/lib/seed/practice-bank";
 import { EXPANDED_BANK } from "@/lib/seed/expanded-bank";
 import { SAMPLE_QUESTIONS, SYLLABUS_UNITS } from "@/lib/seed/exams";
+import { VARIED_BANK } from "@/lib/seed/varied-bank";
 import { validateQuestion } from "@/lib/validation";
 
-const all = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK];
+const all = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK, ...VARIED_BANK];
 
 describe("expanded practice bank", () => {
   it("provides at least 150 labelled questions", () => {
@@ -27,6 +28,12 @@ describe("expanded practice bank", () => {
       id: q.id, report: validateQuestion(q, stems.filter((_, j) => j !== i)),
     })).filter((x) => !x.report.readyForReview);
     expect(failures.map((f) => f.id)).toEqual([]);
+  });
+  it("includes all required question formats", () => {
+    const types = new Set(all.map((q) => q.type));
+    for (const t of ["mcq", "numerical", "assertion_reason", "statement", "match_following", "fill_blank"]) {
+      expect(types.has(t as never)).toBe(true);
+    }
   });
   it("has no duplicate stems", () => {
     expect(new Set(stemsFor()).size).toBe(all.length);

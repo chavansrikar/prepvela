@@ -16,7 +16,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
   const review = result.review as Array<{
     questionId: string; outcome: string; awarded: number;
     selectedOptionIds: string[]; correctOptionIds: string[];
-    stem?: string; explanation?: string; sourceType?: string;
+    stem?: string; explanation?: string; sourceType?: string; answerText?: string;
   }>;
   const great = score.accuracy >= 80;
 
@@ -83,7 +83,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
               </summary>
               <div className="mt-3 space-y-2">
                 <p className="text-sm leading-relaxed">{String(p.stem ?? "")}</p>
-                <p className="text-xs text-[var(--muted)]">Your answer: {p.selectedOptionIds.join(", ") || "—"} · Correct: {p.correctOptionIds.join(", ")}</p>
+                <p className="text-xs text-[var(--muted)]">Your answer: {p.selectedOptionIds.join(", ") || "—"} · Correct: {p.correctOptionIds.join(", ") || String(p.answerText ?? "—")}</p>
                 <p className="rounded-xl bg-[var(--surface-2)] p-3 text-sm leading-relaxed">{String(p.explanation ?? "")}</p>
                 <p className="text-[11px] text-[var(--muted)]">{String(p.sourceType ?? "expert sample")} — explanations are PrepVela's own, not official keys</p>
               </div>

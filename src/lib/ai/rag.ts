@@ -1,6 +1,7 @@
 import { SAMPLE_QUESTIONS, SYLLABUS_UNITS } from "@/lib/seed/exams";
 import { PRACTICE_BANK } from "@/lib/seed/practice-bank";
 import { EXPANDED_BANK } from "@/lib/seed/expanded-bank";
+import { VARIED_BANK } from "@/lib/seed/varied-bank";
 import { complete, aiConfigured } from "./provider";
 
 const STOPWORDS = new Set(["the", "a", "an", "and", "or", "of", "to", "in", "for", "is", "are", "was", "were", "what", "which", "how", "why", "my", "i", "do", "does", "can", "should", "about", "with", "on"]);
@@ -19,7 +20,7 @@ export interface ContextItem {
 export function retrieve(query: string, limit = 5): ContextItem[] {
   const qTokens = new Set(tokens(query));
   const items: ContextItem[] = [];
-  for (const q of [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK]) {
+  for (const q of [...SAMPLE_QUESTIONS, ...PRACTICE_BANK, ...EXPANDED_BANK, ...VARIED_BANK]) {
     const hay = tokens(`${q.stem} ${q.chapterName ?? ""} ${q.topicName ?? ""} ${q.subjectName}`);
     const score = [...qTokens].filter((t) => hay.includes(t)).length;
     if (score > 0) items.push({

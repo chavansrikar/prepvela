@@ -271,7 +271,7 @@ export const neonStore = {
     const qs = await getQuestionsByIds(ids);
     const review = (breakdown.perQuestion ?? []).map((p) => {
       const q = qs.find((item) => item.id === p.questionId);
-      return { ...p, stem: q?.stem, explanation: q?.explanation, subject: q?.subjectName, sourceType: q?.sourceType };
+      return { ...p, stem: q?.stem, explanation: q?.explanation, subject: q?.subjectName, sourceType: q?.sourceType, answerText: q?.answerText };
     });
     return {
       id: row.id, sessionId: row.sessionId, at: row.calculatedAt.toISOString(),
