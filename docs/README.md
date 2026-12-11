@@ -27,6 +27,7 @@
 | 18 | [Test report](18-test-report.md) | 34 unit tests, smoke suite, security checks, untested gaps |
 | 19 | [Content expansion](19-content-expansion.md) | 56 official papers catalogue, bulk import, 249-question labelled bank |
 | 20 | [Platform features](20-platform-features.md) | Working login in demo + production, structured course lessons, pricing |
+| 21 | [Live deployment](21-live-deployment.md) | https://prepvela.vercel.app, GitHub repo, Blob persistence, upgrade path |
 
 ## Implementation (Phase 2, in progress)
 

@@ -11,7 +11,7 @@
 | Brand research subagent provider-blocked | Lead performed brand evaluation directly with live RDAP queries | Completed |
 | No 2027 NEET bulletin exists (expected Feb 2027) | Eligibility/fees/pattern for target year unconfirmed | Build config-driven; re-verify and publish new version when bulletin appears |
 | PYQ legal availability | Officially machine-listed papers only for 2025 (52 variants) and 2026 (4 sets); older years unverified; PDFs are image-only | Doc 13: conservative scope, OCR + double-entry, provenance + final-key versioning; no fabrication |
-| No Supabase credentials in this environment | Production persistence/auth cannot be exercised here | Demo adapter (`NEXT_PUBLIC_DEMO_MODE=true`, `.data/demo.json`) runs the full journey; migration 0001 ready; production client wiring is the next integration step |
+| No Neon connection string supplied | Production SQL mode not live | App is deployed at https://prepvela.vercel.app using a private Vercel Blob-backed demo adapter; Neon adapter + drizzle migrations ready; set DATABASE_URL and NEXT_PUBLIC_DEMO_MODE=false to switch |
 | Auth absent in demo mode | Real access control untested end-to-end | Schema RLS policies written; pgTAP tests + JWT client wiring required before production |
 
 ## Open decisions for owner (needed before Phase 2)
