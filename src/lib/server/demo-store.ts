@@ -74,6 +74,8 @@ const emptyState = (): State => ({
 });
 
 let memory: State | null = null;
+let memoryAt = 0;
+const CACHE_MS = 15_000;
 
 const BLOB_PATH = "prepvela-state.json";
 const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -81,7 +83,7 @@ const blobAuth = () =>
   process.env.BLOB_READ_WRITE_TOKEN ? { token: process.env.BLOB_READ_WRITE_TOKEN } : {};
 
 async function read(): Promise<State> {
-  if (memory) return memory;
+  if (memory && Date.now() - memoryAt < CACHE_MS) return memory;
   if (useBlob()) {
     try {
       const blob = await get(BLOB_PATH, { access: "private", ...blobAuth() });
@@ -98,11 +100,13 @@ async function read(): Promise<State> {
       memory = emptyState();
     }
   }
+  memoryAt = Date.now();
   return memory!;
 }
 
 async function write(state: State) {
   memory = state;
+  memoryAt = Date.now();
   const payload = JSON.stringify(state, null, 2);
   if (useBlob()) {
     await put(BLOB_PATH, payload, {

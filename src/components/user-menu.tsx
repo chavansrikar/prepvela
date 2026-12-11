@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { UserCircle2, LogOut } from "lucide-react";
-import { api } from "@/lib/client/api";
+import { api, clearApiCache } from "@/lib/client/api";
 
 export function UserMenu() {
   const [user, setUser] = useState<{ name?: string | null; email?: string | null } | null>(null);
@@ -21,7 +21,7 @@ export function UserMenu() {
   return (
     <div className="flex items-center gap-1">
       <span className="hidden max-w-[100px] truncate text-xs font-semibold sm:block">{user.name ?? user.email}</span>
-      <button onClick={() => void signOut({ callbackUrl: "/" })} aria-label="Sign out" title="Sign out"
+      <button onClick={() => { clearApiCache(); void signOut({ callbackUrl: "/" }); }} aria-label="Sign out" title="Sign out"
         className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] shadow-sm press hover:text-[var(--danger)]">
         <LogOut size={17} />
       </button>
