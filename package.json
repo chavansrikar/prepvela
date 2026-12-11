@@ -19,6 +19,7 @@
     "@neondatabase/serverless": "^1.2.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.57.0",
+    "@vercel/blob": "^2.9.0",
     "argon2": "^0.45.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

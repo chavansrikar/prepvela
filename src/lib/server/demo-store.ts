@@ -6,6 +6,7 @@
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { get, put } from "@vercel/blob";
 import { SAMPLE_QUESTIONS, ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
 import { PRACTICE_BANK } from "@/lib/seed/practice-bank";
 import { EXPANDED_BANK } from "@/lib/seed/expanded-bank";
@@ -74,20 +75,47 @@ const emptyState = (): State => ({
 
 let memory: State | null = null;
 
+const BLOB_PATH = "prepvela-state.json";
+const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+const blobAuth = () =>
+  process.env.BLOB_READ_WRITE_TOKEN ? { token: process.env.BLOB_READ_WRITE_TOKEN } : {};
+
 async function read(): Promise<State> {
   if (memory) return memory;
-  try {
-    memory = { ...emptyState(), ...JSON.parse(await fs.readFile(FILE, "utf8")) };
-  } catch {
-    memory = emptyState();
+  if (useBlob()) {
+    try {
+      const blob = await get(BLOB_PATH, { access: "private", ...blobAuth() });
+      memory = blob?.stream
+        ? { ...emptyState(), ...JSON.parse(await new Response(blob.stream).text()) }
+        : emptyState();
+    } catch {
+      memory = emptyState();
+    }
+  } else {
+    try {
+      memory = { ...emptyState(), ...JSON.parse(await fs.readFile(FILE, "utf8")) };
+    } catch {
+      memory = emptyState();
+    }
   }
   return memory!;
 }
 
 async function write(state: State) {
   memory = state;
+  const payload = JSON.stringify(state, null, 2);
+  if (useBlob()) {
+    await put(BLOB_PATH, payload, {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      ...blobAuth(),
+    });
+    return;
+  }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
-  await fs.writeFile(FILE, JSON.stringify(state, null, 2), "utf8");
+  await fs.writeFile(FILE, payload, "utf8");
 }
 
 export const demoConfig = (): ExamConfig => ACTIVE_EXAM_CONFIG;
