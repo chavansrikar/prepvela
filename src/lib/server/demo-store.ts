@@ -7,6 +7,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { SAMPLE_QUESTIONS, ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
+import { PRACTICE_BANK } from "@/lib/seed/practice-bank";
 import { scoreQuestion, scoreSession } from "@/lib/scoring";
 import { localDate, mergeActivity, computeStreak, isMeaningful } from "@/lib/streak";
 import type { ExamConfig, Question, ResponseAnswer, SessionScore, StudentProfile, AttemptSource } from "@/lib/types";
@@ -84,7 +85,8 @@ async function write(state: State) {
 }
 
 export const demoConfig = (): ExamConfig => ACTIVE_EXAM_CONFIG;
-export const demoQuestions = (): Question[] => SAMPLE_QUESTIONS;
+const localBank: Question[] = [...SAMPLE_QUESTIONS, ...PRACTICE_BANK];
+export const demoQuestions = (): Question[] => localBank;
 
 export async function getProfile(): Promise<StudentProfile | null> {
   return (await read()).profile;
@@ -151,7 +153,7 @@ export async function submitSession(id: string): Promise<{ id: string; score: Se
   const session = state.sessions[id];
   if (!session || session.status === "submitted") return null;
   session.status = "submitted";
-  const questions = SAMPLE_QUESTIONS.filter((q) => session.questionIds.includes(q.id));
+  const questions = localBank.filter((q) => session.questionIds.includes(q.id));
   const answers = Object.values(session.answers);
   const score = scoreSession(questions, answers, demoConfig());
   const resultId = crypto.randomUUID();

@@ -14,6 +14,7 @@ import {
   demoQuestions, demoConfig,
 } from "./demo-store";
 import { neonStore, type SessionInfo, type StoredResult } from "./neon-store";
+import { ACTIVE_EXAM_CONFIG } from "@/lib/seed/exams";
 import { isProductionData } from "./db";
 import type { AttemptSource, Question, SessionScore, StudentProfile } from "@/lib/types";
 import type { DigitizedQuestionInput, PaperInput } from "@/lib/pyq";
@@ -53,6 +54,7 @@ export interface Store {
   listPapers(): Promise<Array<Record<string, unknown>>>;
   getPaper(id: string): Promise<Record<string, unknown> | null>;
   ingestPaperQuestions(userId: string, paperId: string, items: DigitizedQuestionInput[]): Promise<{ inserted: number }>;
+  bulkImportQuestions(userId: string, items: DigitizedQuestionInput[]): Promise<{ inserted: number; skipped: number }>;
   publishPaper(userId: string, id: string): Promise<Record<string, unknown> | null>;
   adminOverview(): Promise<Record<string, unknown>>;
 }
@@ -133,6 +135,25 @@ const demoAdapter: Store = {
     }
     paper.status = "key_checked";
     return { inserted: items.length };
+  },
+  bulkImportQuestions: async (_userId, items) => {
+    const existing = new Set(demoQuestions().map((q) => q.stem.trim().toLowerCase()));
+    let inserted = 0;
+    for (const item of items) {
+      const stem = item.stem.trim().toLowerCase();
+      if (existing.has(stem)) continue;
+      existing.add(stem);
+      demoQuestions().push({
+        id: `pyq_${crypto.randomUUID()}`, examId: ACTIVE_EXAM_CONFIG.examId, examVersionId: demoConfig().versionId,
+        subjectId: "unknown", subjectName: "Imported", type: "mcq", difficulty: "medium",
+        stem: item.stem, options: item.options, correctOptionIds: item.correctOptionIds,
+        explanation: item.explanation, sourceType: "official_pyq", verificationStatus: "digitized",
+        sourceUrl: item.sourceUrl, sourceLabel: `Imported official paper ${item.year}`,
+        year: item.year, questionNumber: item.questionNumber, dropped: item.disputeFlag ?? false,
+      } as Question);
+      inserted += 1;
+    }
+    return { inserted, skipped: items.length - inserted };
   },
   publishPaper: async (userId, id) => demoPublishPaper(id),
   adminOverview: async () => ({

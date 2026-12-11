@@ -463,6 +463,28 @@ export const neonStore = {
     await db().update(previousYearPapers).set({ status: "key_checked" }).where(eq(previousYearPapers.id, paperId));
     return { inserted };
   },
+  async bulkImportQuestions(userId: string, items: DigitizedQuestionInput[]) {
+    let inserted = 0;
+    for (const item of items) {
+      const [row] = await db().insert(questions).values({
+        examId: ACTIVE_EXAM_CONFIG.examId, examVersionId: ACTIVE_EXAM_CONFIG.versionId,
+        subjectId: "unknown", subjectName: "Imported", questionType: "mcq", difficulty: "medium",
+        stem: item.stem, options: item.options, correctOptionIds: item.correctOptionIds,
+        explanation: item.explanation, sourceType: "official_pyq", verificationStatus: "digitized",
+        sourceUrl: item.sourceUrl, sourceSha256: item.sourceSha256,
+        answerKeyVersion: item.answerKeyVersion, examSession: item.examSession,
+        questionNumber: item.questionNumber, setCode: item.setCode ?? null, shift: item.shift ?? null,
+        language: item.language ?? null, ocrConfidence: item.ocrConfidence !== undefined ? String(item.ocrConfidence) : null,
+        transcriptionMethod: item.transcriptionMethod, verifiedBy: userId,
+        disputeFlag: item.disputeFlag ?? false, ambiguityNote: item.ambiguityNote ?? null,
+        licenseNote: item.licenseNote, year: item.year, visibility: "draft",
+      }).onConflictDoNothing().returning();
+      if (row) inserted += 1;
+    }
+    await db().insert(auditLogs).values({ actorId: userId, action: "questions.bulk_import", entityType: "questions", changes: { count: inserted } });
+    return { inserted, skipped: items.length - inserted };
+  },
+
   async publishPaper(userId: string, id: string) {
     const [paper] = await db().update(previousYearPapers).set({
       status: "published", verifiedBy: userId,

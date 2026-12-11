@@ -102,6 +102,8 @@ export default function Dashboard() {
         <Link href="/mock"><Button variant="outline" className="w-full press">Full mock</Button></Link>
         <Link href="/planner"><Button variant="outline" className="w-full press">Study planner</Button></Link>
         <Link href="/ai-lab"><Button variant="outline" className="w-full press">AI question lab</Button></Link>
+        <Link href="/papers"><Button variant="outline" className="w-full press">Past papers archive</Button></Link>
+        <Link href="/syllabus"><Button variant="outline" className="w-full press">Syllabus</Button></Link>
       </div>
 
       <Link href="/admin" className="block text-center text-[11px] font-semibold text-[var(--muted)] hover:text-[var(--primary)]">Owner console →</Link>

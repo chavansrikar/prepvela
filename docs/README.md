@@ -25,6 +25,7 @@
 | 16 | [Phase 3 report](16-phase3-report.md) | AI generation pipeline, grounded mentor, planner, smoke tests |
 | 17 | [Phase 4/5 & UI](17-phase4-5-and-ui-report.md) | Verified PYQ ingestion, owner console, visual redesign |
 | 18 | [Test report](18-test-report.md) | 34 unit tests, smoke suite, security checks, untested gaps |
+| 19 | [Content expansion](19-content-expansion.md) | 56 official papers catalogue, bulk import, 30-question labelled bank |
 
 ## Implementation (Phase 2, in progress)
 
