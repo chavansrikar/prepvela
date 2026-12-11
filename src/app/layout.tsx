@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { BottomNav } from "@/components/bottom-nav";
+import { UserMenu } from "@/components/user-menu";
 
 export const metadata: Metadata = {
   title: "PrepVela — One journey. Every exam.",
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
               <span className="text-base font-extrabold tracking-tight">PrepVela</span>
             </Link>
-            <ThemeToggle />
+            <div className="flex items-center gap-2">
+              <UserMenu />
+              <ThemeToggle />
+            </div>
           </header>
           <main className="px-4 pb-28 pt-2">{children}</main>
           <BottomNav />

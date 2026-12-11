@@ -184,6 +184,13 @@ export const contentApprovals = pgTable("content_approval", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const lessonProgress = pgTable("lesson_progress", {
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  unitId: text("unit_id").notNull(),
+  completed: boolean("completed").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [uniqueIndex("lesson_progress_user_unit_idx").on(t.userId, t.unitId)]);
+
 export const aiGenerations = pgTable("ai_generations", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),

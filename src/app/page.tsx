@@ -33,6 +33,7 @@ export default function Home() {
               <Button size="lg" variant="outline" className="w-full border-white/40 bg-white/10 text-white hover:bg-white/20 press">Try a mock test</Button>
             </Link>
           </div>
+          <Link href="/pricing" className="mt-3 inline-block text-xs font-bold text-white/90 underline">See transparent pricing →</Link>
         </div>
       </section>
 

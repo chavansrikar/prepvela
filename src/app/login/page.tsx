@@ -24,19 +24,10 @@ export default function Login() {
     else router.push("/dashboard");
   }
 
-  if (demo) {
-    return (
-      <Card>
-        <h1 className="text-xl font-bold">Local demo mode</h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">Accounts are disabled here. Set NEXT_PUBLIC_DEMO_MODE=false and provide DATABASE_URL + AUTH_SECRET to enable sign-in.</p>
-        <Link href="/dashboard" className="mt-4 inline-block"><Button>Continue without signing in</Button></Link>
-      </Card>
-    );
-  }
-
   return (
     <form onSubmit={submit} className="mx-auto max-w-sm space-y-4">
-      <div><h1 className="text-2xl font-bold">Welcome back</h1><p className="text-sm text-[var(--muted)]">Sign in to continue your preparation.</p></div>
+      <div><h1 className="text-2xl font-bold">Welcome back</h1><p className="text-sm text-[var(--muted)]">Sign in to continue your preparation.</p>
+        {demo && <p className="mt-1 text-[11px] text-[var(--muted)]">Local demo accounts work here — create one at /signup.</p>}</div>
       <Card className="space-y-3">
         <label className="block"><span className="mb-1 block text-xs font-semibold text-[var(--muted)]">Email</span>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}

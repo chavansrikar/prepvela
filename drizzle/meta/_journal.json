@@ -29,6 +29,13 @@
       "when": 1796925968146,
       "tag": "0003_pyq",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796985398718,
+      "tag": "0004_lessons",
+      "breakpoints": true
     }
   ]
 }

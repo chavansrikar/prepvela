@@ -11,6 +11,8 @@ import {
   appendMessage as demoAppendMessage, savePaper as demoSavePaper,
   listPapers as demoListPapers, getPaper as demoGetPaper,
   publishPaper as demoPublishPaper,
+  getLessonProgress as demoGetLessonProgress,
+  setLessonProgress as demoSetLessonProgress,
   demoQuestions, demoConfig,
 } from "./demo-store";
 import { neonStore, type SessionInfo, type StoredResult } from "./neon-store";
@@ -29,6 +31,7 @@ export interface AttemptInput {
 
 export interface Store {
   getQuestions(filter: { subject?: string; chapter?: string; topic?: string; source?: string; limit: number; cursor: number }): Promise<Question[]>;
+  getQuestionsForUnit(unitId: string): Promise<Question[]>;
   getQuestionIds(): Promise<string[]>;
   getProfile(userId: string): Promise<StudentProfile | null>;
   saveProfile(userId: string, profile: StudentProfile): Promise<StudentProfile>;
@@ -57,6 +60,8 @@ export interface Store {
   bulkImportQuestions(userId: string, items: DigitizedQuestionInput[]): Promise<{ inserted: number; skipped: number }>;
   publishPaper(userId: string, id: string): Promise<Record<string, unknown> | null>;
   adminOverview(): Promise<Record<string, unknown>>;
+  getLessonProgress(userId: string): Promise<Array<Record<string, unknown>>>;
+  setLessonProgress(userId: string, unitId: string, completed: boolean): Promise<Record<string, unknown>>;
 }
 
 const demoAdapter: Store = {
@@ -66,6 +71,7 @@ const demoAdapter: Store = {
     (!f.topic || q.topicId === f.topic) &&
     (!f.source || q.sourceType === f.source),
   ).slice(f.cursor, f.cursor + f.limit),
+  getQuestionsForUnit: async (unitId) => demoQuestions().filter((q) => q.chapterId === unitId).slice(0, 20),
   getQuestionIds: async () => demoQuestions().map((q) => q.id),
   getProfile: () => demoGetProfile(),
   saveProfile: (_userId, profile) => demoSaveProfile(profile),
@@ -156,6 +162,8 @@ const demoAdapter: Store = {
     return { inserted, skipped: items.length - inserted };
   },
   publishPaper: async (userId, id) => demoPublishPaper(id),
+  getLessonProgress: (_userId) => demoGetLessonProgress(_userId),
+  setLessonProgress: (userId, unitId, completed) => demoSetLessonProgress(userId, unitId, completed),
   adminOverview: async () => ({
     questions: demoQuestions().length,
     papers: (await demoListPapers()).length,

@@ -4,6 +4,7 @@ import { hash } from "argon2";
 import { eq } from "drizzle-orm";
 import { db, isProductionData } from "@/lib/server/db";
 import { auditLogs, users } from "@/lib/server/schema";
+import { createDemoUser } from "@/lib/server/demo-store";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 const schema = z.object({
@@ -13,9 +14,6 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  if (!isProductionData()) {
-    return NextResponse.json({ error: { code: "DEMO_MODE", message: "Accounts are disabled in local demo mode." } }, { status: 400 });
-  }
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (!rateLimit(`signup:${ip}`, 10, 60 * 60 * 1000)) {
     return NextResponse.json({ error: { code: "RATE_LIMITED" } }, { status: 429 });
@@ -27,6 +25,13 @@ export async function POST(req: NextRequest) {
   }
   const email = parsed.data.email.toLowerCase();
   const passwordHash = await hash(parsed.data.password, { type: 2, memoryCost: 19456, timeCost: 2 });
+
+  if (!isProductionData()) {
+    const created = await createDemoUser(email, passwordHash, parsed.data.fullName);
+    if (!created) return NextResponse.json({ error: { code: "EMAIL_EXISTS" } }, { status: 409 });
+    return NextResponse.json({ data: { id: created.id, email: created.email, mode: "demo" } }, { status: 201 });
+  }
+
   const [created] = await db().insert(users).values({
     email, passwordHash, fullName: parsed.data.fullName,
   }).onConflictDoNothing().returning();
@@ -36,5 +41,5 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: { code: "SIGNUP_FAILED" } }, { status: 500 });
   }
   await db().insert(auditLogs).values({ actorId: created.id, action: "user.signup", entityType: "users", entityId: created.id });
-  return NextResponse.json({ data: { id: created.id, email: created.email } }, { status: 201 });
+  return NextResponse.json({ data: { id: created.id, email: created.email, mode: "production" } }, { status: 201 });
 }

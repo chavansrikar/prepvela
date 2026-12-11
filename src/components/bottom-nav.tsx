@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, ClipboardList, BarChart3, Bot } from "lucide-react";
+import { Home, GraduationCap, ClipboardList, BarChart3, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { href: "/dashboard", label: "Home", Icon: Home },
-  { href: "/syllabus", label: "Syllabus", Icon: BookOpen },
+  { href: "/courses", label: "Course", Icon: GraduationCap },
   { href: "/practice", label: "Practice", Icon: ClipboardList },
   { href: "/analytics", label: "Analyze", Icon: BarChart3 },
   { href: "/mentor", label: "Mentor", Icon: Bot },

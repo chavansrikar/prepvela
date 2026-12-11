@@ -54,6 +54,8 @@ interface State {
   plans: Array<Record<string, unknown>>;
   conversations: Array<Record<string, unknown>>;
   papers: Array<Record<string, unknown>>;
+  users: Array<{ id: string; email: string; passwordHash: string; fullName: string; role: string }>;
+  lessonProgress: Array<{ userId: string; unitId: string; completed: boolean; updatedAt: string }>;
 }
 
 const emptyState = (): State => ({
@@ -66,6 +68,8 @@ const emptyState = (): State => ({
   plans: [],
   conversations: [],
   papers: [],
+  users: [],
+  lessonProgress: [],
 });
 
 let memory: State | null = null;
@@ -291,6 +295,33 @@ export async function publishPaper(id: string) {
   paper.status = "published";
   await write(state);
   return paper;
+}
+
+export async function createDemoUser(email: string, passwordHash: string, fullName: string) {
+  const state = await read();
+  const existing = state.users.find((u) => u.email === email);
+  if (existing) return null;
+  const user = { id: crypto.randomUUID(), email, passwordHash, fullName, role: "student" };
+  state.users.push(user);
+  await write(state);
+  return user;
+}
+
+export async function findDemoUser(email: string) {
+  return (await read()).users.find((u) => u.email === email) ?? null;
+}
+
+export async function setLessonProgress(userId: string, unitId: string, completed: boolean) {
+  const state = await read();
+  const found = state.lessonProgress.find((p) => p.userId === userId && p.unitId === unitId);
+  if (found) { found.completed = completed; found.updatedAt = new Date().toISOString(); }
+  else state.lessonProgress.push({ userId, unitId, completed, updatedAt: new Date().toISOString() });
+  await write(state);
+  return { userId, unitId, completed };
+}
+
+export async function getLessonProgress(userId: string) {
+  return (await read()).lessonProgress.filter((p) => p.userId === userId);
 }
 
 export async function appendMessage(conversationId: string, message: Record<string, unknown>) {

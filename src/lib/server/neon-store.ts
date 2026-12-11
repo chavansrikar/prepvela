@@ -3,7 +3,7 @@ import { db } from "./db";
 import {
   aiConversations, aiGenerations, aiMessages, aiValidations, answerKeys, auditLogs,
   contentApprovals, dailyActivity, examResults, examSessions, previousYearPapers,
-  questionAttempts, questions, studyPlans, studentProfiles, studentResponses, users,
+  lessonProgress, questionAttempts, questions, studyPlans, studentProfiles, studentResponses, users,
 } from "./schema";
 import type { DigitizedQuestionInput, PaperInput } from "@/lib/pyq";
 import { scoreSession } from "@/lib/scoring";
@@ -111,6 +111,11 @@ export const neonStore = {
     if (f.topic) conditions.push(eq(questions.topicId, f.topic));
     if (f.source) conditions.push(eq(questions.sourceType, f.source));
     const rows = await db().select().from(questions).where(and(...conditions)).limit(f.limit).offset(f.cursor);
+    return rows.map(toQuestion);
+  },
+
+  async getQuestionsForUnit(unitId: string): Promise<Question[]> {
+    const rows = await db().select().from(questions).where(eq(questions.chapterId, unitId)).limit(20);
     return rows.map(toQuestion);
   },
 
@@ -495,6 +500,16 @@ export const neonStore = {
       .where(and(eq(questions.sourceType, "official_pyq"), eq(questions.year, paper.year)));
     await db().insert(auditLogs).values({ actorId: userId, action: "paper.published", entityType: "previous_year_papers", entityId: paper.id });
     return paper;
+  },
+  async getLessonProgress(userId: string) {
+    return db().select().from(lessonProgress).where(eq(lessonProgress.userId, userId));
+  },
+  async setLessonProgress(userId: string, unitId: string, completed: boolean) {
+    await db().insert(lessonProgress).values({ userId, unitId, completed, updatedAt: new Date() }).onConflictDoUpdate({
+      target: [lessonProgress.userId, lessonProgress.unitId],
+      set: { completed, updatedAt: new Date() },
+    });
+    return { userId, unitId, completed };
   },
   async adminOverview() {
     const [papers] = await db().select({ count: sql<number>`count(*)::int` }).from(previousYearPapers);
